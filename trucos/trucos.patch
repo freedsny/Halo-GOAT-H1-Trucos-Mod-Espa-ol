@@ -727,6 +727,42 @@
  };
  
  /* the PC version's game data functions that the Xbox's have not, from
+--- a/port/linux/game/practice.c
++++ b/port/linux/game/practice.c
+@@ -95,9 +95,13 @@
+ 	unsigned long changes;
+ 	boolean keys;
+ 	boolean skip_cinematics;
++	/* port (trucos): whether the PRACTICE mark is drawn (hud.practice_mark, TRUCOS,
++	AJUSTES, AVISO PRACTICE; off by default: the cheats are this build's point). It is
++	still set and recorded as before: only its drawing is left out */
++	boolean shown;
+ 	/* the keys held last frame */
+ 	unsigned long held;
+-} practice_settings = { (unsigned long)-1, FALSE, FALSE, 0 };
++} practice_settings = { (unsigned long)-1, FALSE, FALSE, FALSE, 0 };
+ 
+ /* ---------- private code */
+ 
+@@ -192,6 +196,7 @@
+ 	practice_settings.changes = config_changes();
+ 	practice_settings.keys = config_boolean("game.practice_keys") != 0;
+ 	practice_settings.skip_cinematics = config_boolean("debug.skip_cinematics") != 0;
++	practice_settings.shown = config_boolean("hud.practice_mark") != 0;
+ }
+ 
+ /* whether the keys may act: a game of this machine's being played, not a
+@@ -303,7 +308,9 @@
+ 	real_argb_color color;
+ 	rectangle2d bounds;
+ 
+-	if (!practice_state.marked)
++	/* (port, trucos: read here too, so a change in a paused game's menu shows at once) */
++	practice_read_settings();
++	if (!practice_state.marked || !practice_settings.shown)
+ 		return;
+ 	font_index = interface_get_tag_index(_interface_font_terminal);
+ 	if (font_index == NONE)
 --- a/port/linux/game/render_interpolation.c
 +++ b/port/linux/game/render_interpolation.c
 @@ -2984,6 +2984,10 @@
@@ -6429,7 +6465,7 @@
 +}
 --- a/port/linux/src/port_config.c
 +++ b/port/linux/src/port_config.c
-@@ -1864,6 +1864,234 @@
+@@ -1864,6 +1864,237 @@
  		"profile starts at The Pillar of Autumn and opens each level as the one\n"
  		"before it is finished, as on the Xbox. Profiles already made keep their\n"
  		"progress; the console's profile_reset_campaign starts one over." },
@@ -6619,6 +6655,9 @@
 +	{ "hud.radar_fy", _config_integer, "0", "HALO_HUD_RADAR_FY", _environment_value, _platform_all,
 +		"The fine adjustment of hud.radar_y, added to it: so 625 is 600 and 25.\n"
 +		"In HUD units (the tags' 640x480). 0: none." },
++	{ "hud.practice_mark", _config_boolean, "false", "HALO_HUD_PRACTICE_MARK", _environment_value, _platform_all,
++		"GOAT H1's PRACTICE mark at the top of the view while a cheat is on (TRUCOS,\n"
++		"AJUSTES, AVISO PRACTICE). false (by default): not drawn; it is still recorded." },
 +	{ "hud.modern", _config_boolean, "true", "HALO_HUD_MODERN", _environment_value, _platform_all,
 +		"The modern HUD (pause menu, SETTINGS, TRUCOS, HUD: ESTILO): the shield and the\n"
 +		"health as long bars at the top middle and the radar in an eight-sided panel\n"
@@ -12938,7 +12977,7 @@
  	return valid;
 --- a/tools/port_settings.py
 +++ b/tools/port_settings.py
-@@ -2255,6 +2255,145 @@
+@@ -2255,6 +2255,146 @@
          ],
      },
  }
@@ -13049,6 +13088,7 @@
 +            ('HDR (MAS BRILLO)', 'display.hdr', [('ON', 'true'), ('OFF', 'false')], 'Necesario para la exposicion. Si el juego se ve oscuro, activalo. Puede bajar la fluidez.', None),
 +            ('DESBLOQUEAR NIVELES', 'game.unlock_all_levels', [('ON', 'true'), ('OFF', 'false')], 'Solo para perfiles nuevos: empiezan con todos los niveles abiertos. Los perfiles viejos no cambian.', None),
 +            ('ANIMACIONES MEJORADAS', 'game.enhanced_animations', [('ON', 'true'), ('OFF', 'false')], 'Las piernas siguen moviendose al lanzar granadas y los pasajeros sueltan el agarre al recargar.', None),
++            ('AVISO PRACTICE', 'hud.practice_mark', [('ON', 'true'), ('OFF', 'false')], 'El aviso PRACTICE arriba de la pantalla cuando hay un truco encendido. NO (como viene): escondido.', None),
 +            ('BOTS (CANTIDAD)', 'bots.count', [('0', '0'), ('1', '1'), ('2', '2'), ('3', '3'), ('4', '4'), ('5', '5'), ('6', '6'), ('7', '7'), ('8', '8'), ('9', '9'), ('10', '10'), ('11', '11'), ('12', '12'), ('13', '13'), ('14', '14'), ('15', '15')], 'Solo en partidas locales de Slayer a pantalla dividida. 0: ninguno.', None),
 +            ('BOTS (NIVEL)', 'bots.skill', [('FACIL', 'easy'), ('NORMAL', 'normal'), ('HEROICO', 'heroic'), ('LEGENDARIO', 'legendary')], 'Que tan bien juegan los bots.', None),
 +            ('BOTS (EQUIPOS)', 'bots.teams', [('REPARTIDOS', 'even'), ('CONTRA MI', 'against')], 'Repartidos: en los dos equipos. Contra mi: todos en el equipo contrario.', None),
@@ -13075,7 +13115,7 @@
 +        ('HUD: MUNICION ›', None, _page_screen('network_setup/cheats_hud_ammo', 'cheats_hud_ammo_screen'), 'Mueve la municion del arma a otro lugar de la pantalla.', None),
 +        ('HUD: GRANADAS ›', None, _page_screen('network_setup/cheats_hud_grenades', 'cheats_hud_grenades_screen'), 'Mueve las granadas a otro lugar de la pantalla.', None),
 +        ('GUIA ›', None, _page_screen('network_setup/cheats_guia', 'cheats_guia_screen'), 'Una flecha con los metros que te indica el camino: el objetivo de la mision, un aliado o un enemigo.', None),
-+        ('AJUSTES ›', None, _page_screen('network_setup/cheats_ajustes', 'cheats_ajustes_screen'), 'Brillo (HDR), bots, desbloquear niveles y animaciones mejoradas.', None),
++        ('AJUSTES ›', None, _page_screen('network_setup/cheats_ajustes', 'cheats_ajustes_screen'), 'Brillo (HDR), bots, desbloquear niveles, animaciones mejoradas y el aviso PRACTICE.', None),
 +    ],
 +}
 +PAGES.update(TRUCOS_PAGES)
@@ -13084,7 +13124,7 @@
  SETTINGS_TAB_PAGES = [folder for folder, page in PAGES.items() if "tab" in page]
  
  
-@@ -2370,7 +2509,8 @@
+@@ -2370,7 +2510,8 @@
      "bug": ["report"], "crash": ["report"],
      "intro": ["movies"],
      "lag": ["low_latency"],
