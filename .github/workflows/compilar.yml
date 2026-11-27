@@ -79,6 +79,13 @@ jobs:
           ref: ${{ steps.version.outputs.ref }}
           path: src
 
+      # (para dibujar en espanol los titulos y las palabras del menu: trucos/titulos_es.py)
+      - name: Pillow, NumPy y SciPy
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pil python3-numpy python3-scipy
+          /usr/bin/python3 -c "import PIL, numpy, scipy; print('pillow', PIL.__version__, 'numpy', numpy.__version__, 'scipy', scipy.__version__)"
+
       - name: Aplicar los trucos
         working-directory: src
         run: |

@@ -198,4 +198,16 @@ if f'L"{frase}"' not in pathlib.Path("port/linux/game/menu_functions.c").read_te
     falla(f"menu_functions.c no busca {frase!r}: las descripciones la dicen asi")
 print("menus en espanol:", cambiados, "archivos")
 
+# 7) los dibujos con letras (titulos de pantalla y palabras del menu principal, de
+# port/assets/menus/ce y de port/assets/titles), dibujados otra vez en espanol
+# (trucos/titulos_es.py). Si GOAT H1 agrega un dibujo con letras que no esta en sus
+# tablas, o quita uno, se detiene y lo dice
+sys.path.insert(0, str(aqui))
+import titulos_es  # noqa: E402 (necesita pillow, numpy y scipy)
+
+dibujados, faltan_dibujos = titulos_es.dibujar()
+if faltan_dibujos:
+    falla(f"{len(faltan_dibujos)} dibujos con letras sin espanol (trucos/titulos_es.py): " + "; ".join(faltan_dibujos[:10]))
+print("dibujos en espanol:", dibujados)
+
 print("TRUCOS en GOAT H1:", len(paginas), "paginas,", len(nuevos), "archivos de menu nuevos,", len(pngs), "titulos")
