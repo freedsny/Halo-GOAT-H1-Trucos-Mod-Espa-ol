@@ -1,0 +1,206 @@
+name: Compilar Halo C.E GOAT con trucos (APK)
+
+# Descarga el codigo de GOAT H1 (OpenH1/goath1), le aplica los trucos y el espanol
+# (trucos/trucos.patch y trucos/regenerar_menus.py) y compila el APK firmado.
+# - En main: la version oficial, en Releases como "Latest" ("Halo C.E GOAT",
+#   paquete com.openh1.openh1.trucos).
+# - En cualquier otra rama (pruebas): un borrador privado "GOAT PRUEBA" (paquete
+#   com.openh1.openh1.trucos.pruebas), otra app que se instala al lado.
+# Si falla, abre el aviso "Fallo la compilacion de GOAT" en Issues: mientras este
+# abierto, el vigilante no lanza nada.
+
+on:
+  push:
+    branches: [pruebas]
+    paths-ignore:
+      - "**.md"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version de GOAT H1 (ej. build-2552). Vacio = la ultima"
+        required: false
+        default: ""
+
+concurrency:
+  group: compilar-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  issues: write
+
+env:
+  CI_COMPILER_LAUNCHER: ccache
+  CCACHE_DIR: ${{ github.workspace }}/src/.ccache
+  CCACHE_BASEDIR: ${{ github.workspace }}/src
+  CCACHE_MAXSIZE: 1G
+
+jobs:
+  android:
+    # La imagen del runner trae el SDK y el NDK de Android, un JDK y CMake; el
+    # compilador del juego lo baja configure.py.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Install the toolchain
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o ninja.zip https://github.com/ninja-build/ninja/releases/download/v1.12.1/ninja-linux.zip
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o ccache.tar.xz https://github.com/ccache/ccache/releases/download/v4.10.2/ccache-4.10.2-linux-x86_64.tar.xz
+          sha256sum -c - <<'HASHES'
+          6f98805688d19672bd699fbbfa2c2cf0fc054ac3df1f0e6a47664d963d530255  ninja.zip
+          80cab87bd510eca796467aee8e663c398239e0df1c4800a0b5dff11dca0b4f18  ccache.tar.xz
+          HASHES
+          unzip -q ninja.zip -d "$RUNNER_TEMP/tools" && rm ninja.zip
+          tar -xJf ccache.tar.xz -C "$RUNNER_TEMP/tools" --strip-components=1 ccache-4.10.2-linux-x86_64/ccache && rm ccache.tar.xz
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+
+      - name: Buscar la ultima version de GOAT H1
+        id: version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          ver="$VERSION"
+          if [ -z "$ver" ]; then
+            ver=$(git ls-remote --tags --refs https://github.com/OpenH1/goath1.git 'build-*' | sed 's#.*refs/tags/##' | sort -V | tail -1)
+          fi
+          echo "Version de GOAT H1: $ver"
+          echo "ref=$ver" >> "$GITHUB_OUTPUT"
+
+      - name: Este repositorio (parche y script)
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Codigo de GOAT H1 (la version elegida)
+        uses: actions/checkout@v4
+        with:
+          repository: OpenH1/goath1
+          ref: ${{ steps.version.outputs.ref }}
+          path: src
+
+      - name: Aplicar los trucos
+        working-directory: src
+        run: |
+          patch -p1 -l < ../repo/trucos/trucos.patch
+          /usr/bin/python3 ../repo/trucos/regenerar_menus.py
+          # main: "Halo C.E GOAT" (com.openh1.openh1.trucos); pruebas: "GOAT PRUEBA"
+          # (com.openh1.openh1.trucos.pruebas). Las dos se instalan al lado del GOAT H1
+          # original, con su propia carpeta para el juego y las partidas.
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            PAQUETE=com.openh1.openh1.trucos; NOMBRE="Halo C.E GOAT"
+          else
+            PAQUETE=com.openh1.openh1.trucos.pruebas; NOMBRE="GOAT PRUEBA"
+          fi
+          sed -i "s#applicationId \"com.openh1.openh1\"#applicationId \"$PAQUETE\"#" port/android/app/build.gradle
+          sed -i "s#android:targetPackage=\"com.openh1.openh1\"#android:targetPackage=\"$PAQUETE\"#g" port/android/app/src/main/res/xml/shortcuts.xml
+          sed -i "s#<string name=\"app_name\">GOAT H1</string>#<string name=\"app_name\">$NOMBRE</string>#" port/android/app/src/main/res/values/strings.xml
+          grep -n 'applicationId' port/android/app/build.gradle
+          grep -n 'targetPackage' port/android/app/src/main/res/xml/shortcuts.xml
+          grep -n 'app_name' port/android/app/src/main/res/values/strings.xml
+          grep -q "applicationId \"$PAQUETE\"" port/android/app/build.gradle
+          grep -q "<string name=\"app_name\">$NOMBRE</string>" port/android/app/src/main/res/values/strings.xml
+
+      - uses: actions/cache@v4
+        with:
+          path: src/.ccache
+          key: ccache-goat-android-${{ github.sha }}
+          restore-keys: ccache-goat-android-
+
+      - uses: actions/cache@v4
+        with:
+          path: src/build/android/third_party
+          key: goat-android-third-party-${{ hashFiles('src/tools/android_build.py', 'src/tools/ffmpeg_fetch.py', 'src/port/third_party/ffmpeg/sources.txt', 'src/port/android/patches/**') }}
+
+      - uses: actions/cache@v4
+        with:
+          path: src/.cache/llvm
+          key: goat-guest-llvm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/tools/guest_toolchain.py') }}
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: goat-gradle-${{ hashFiles('src/port/android/**/*.gradle*', 'src/port/android/gradle/wrapper/gradle-wrapper.properties') }}
+
+      # La llave de firma de siempre (secretos ANDROID_KEYSTORE_BASE64 y
+      # ANDROID_KEYSTORE_PASSWORD)
+      # Sin la llave, cada APK saldria con una firma distinta y no se instalaria encima
+      # del anterior: mejor no compilar
+      - name: Llave de firma
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ] || [ -z "$PASSWORD" ]; then
+            echo "::error::Faltan los secretos ANDROID_KEYSTORE_BASE64 y ANDROID_KEYSTORE_PASSWORD (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/halo.keystore"
+          echo "HALO_ANDROID_KEYSTORE=$RUNNER_TEMP/halo.keystore" >> "$GITHUB_ENV"
+
+      - name: Compilar el APK (release)
+        working-directory: src
+        env:
+          HALO_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          # (la llave de siempre se llama como en OpenCE; GOAT H1 busca "openh1")
+          HALO_ANDROID_KEY_ALIAS: halo
+        run: env -u GITHUB_REF -u CI_BUILD_NUMBER python3 tools/ci_build.py android release
+
+      - name: Compile cache
+        run: ccache --show-stats
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goat-android-release
+          path: src/dist/halo-android-release
+          # un dia: en un repositorio publico cualquiera con cuenta de GitHub
+          # puede descargar un artifact
+          retention-days: ${{ github.ref_name == 'main' && 7 || 1 }}
+
+      - name: Publicar el APK en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTAS="APK de Halo C.E GOAT con trucos (GOAT H1 ${{ steps.version.outputs.ref }}). Trucos: AJUSTES > pestana TRUCOS."
+          CAMBIOS=$(cd repo && git log -1 --format='%s%n%n%b' | grep -v '^Co-Authored-By\|^Claude-Session' | sed '/./,$!d')
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            APK="HaloCE-GOAT-trucos-${{ steps.version.outputs.ref }}-n${{ github.run_number }}.apk"
+            cp src/dist/halo-android-release/app-release.apk "$APK"
+            gh release create "goat-$(date +%Y%m%d-%H%M)" "$APK" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "Halo C.E GOAT con trucos - GOAT H1 ${{ steps.version.outputs.ref }} (#${{ github.run_number }})" \
+              --notes "$(printf '%s\n\n## Cambios\n%s' "$NOTAS" "$CAMBIOS")" \
+              --latest
+          else
+            # Las pruebas son privadas: BORRADOR (draft), que solo ve el dueno del
+            # repositorio. Se borran los borradores de prueba anteriores.
+            for viejo in $(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isDraft,name \
+                --jq '.[] | select(.isDraft and (.name | startswith("GOAT PRUEBA"))) | .tagName'); do
+              gh release delete "$viejo" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+            done
+            APK="GOAT-trucos-PRUEBA-${{ steps.version.outputs.ref }}-n${{ github.run_number }}.apk"
+            cp src/dist/halo-android-release/app-release.apk "$APK"
+            gh release create "goat-prueba-$(date +%Y%m%d-%H%M)" "$APK" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "GOAT PRUEBA ($GITHUB_REF_NAME) - GOAT H1 ${{ steps.version.outputs.ref }} (#${{ github.run_number }})" \
+              --notes "$(printf 'Version de PRUEBA de la rama %s: puede tener errores. Es otra app (GOAT PRUEBA): no reemplaza ninguna. Borrador privado: solo lo ve el dueno del repositorio.\n\n%s\n\n## Cambios\n%s' "$GITHUB_REF_NAME" "$NOTAS" "$CAMBIOS")" \
+              --draft
+          fi
+
+      # Si algo falla (por ejemplo, una version nueva de GOAT H1 que rompe el parche),
+      # abre un aviso en Issues con el enlace al error. Uno solo a la vez.
+      - name: Avisar del error
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITULO="Fallo la compilacion de GOAT"
+          if [ -z "$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITULO\" in:title" --json number --jq '.[].number')" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITULO" --body "$(printf 'La compilacion de la rama %s con GOAT H1 %s fallo.\n\nError: %s/%s/actions/runs/%s' "$GITHUB_REF_NAME" "${{ steps.version.outputs.ref }}" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+          else
+            echo "Ya hay un aviso abierto"
+          fi

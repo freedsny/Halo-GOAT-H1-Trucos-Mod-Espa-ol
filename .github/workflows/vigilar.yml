@@ -1,0 +1,41 @@
+name: Vigilar versiones nuevas de GOAT H1
+
+# Cada dia revisa si GOAT H1 (OpenH1/goath1) saco una version nueva (tag build-N).
+# Si la hay, compila main con esa version (la version oficial, "Latest").
+# No hace nada si:
+# - todavia no hay una version oficial: la primera se lanza a mano, cuando las
+#   pruebas salen bien;
+# - esta abierto el aviso "Fallo la compilacion de GOAT": hasta arreglar el parche.
+
+on:
+  schedule:
+    - cron: "51 11 * * *" # todos los dias a las 6:51 a. m. de Colombia (11:51 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: read
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Comparar la ultima version de GOAT H1 con la ultima compilada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ultima=$(git ls-remote --tags --refs https://github.com/OpenH1/goath1.git 'build-*' | sed 's#.*refs/tags/##' | sort -V | tail -1)
+          compilada=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.name' 2>/dev/null | grep -o 'build-[0-9]*' | head -1)
+          echo "Ultima version de GOAT H1: $ultima"
+          echo "Ultima version compilada: ${compilada:-ninguna}"
+          if [ -z "$compilada" ]; then
+            echo "Todavia no hay una version oficial: la primera se lanza a mano."
+          elif [ -n "$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search '"Fallo la compilacion de GOAT" in:title' --json number --jq '.[].number')" ]; then
+            echo "Hay un aviso de error abierto: no se compila hasta que se resuelva."
+          elif [ -n "$ultima" ] && [ "$ultima" != "$compilada" ]; then
+            gh workflow run compilar.yml --repo "$GITHUB_REPOSITORY" --ref main -f version="$ultima"
+            echo "Compilacion lanzada con $ultima"
+          else
+            echo "Ya esta compilada la ultima version. Nada que hacer."
+          fi
