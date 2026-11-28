@@ -32,7 +32,8 @@
 
 1. Menús, descripciones y pantallas: hecho (`trucos/es/menus.json`).
 2. Los dibujos con letras: hecho (`trucos/titulos_es.py`).
-3. Código: hecho lo que se ve en un teléfono (`trucos/es/codigo.txt`): toda la app de Android (controles táctiles, lanzador, copias, importador de MCC, actualizador), `menu_functions.c` (ajustes, sala, buscador de servidores, conexión, teclas, mods...), pausa de MCC, teclado, chat, grupo, votaciones, controles y reglas del anfitrión, Royale, espectador, enlace Spartan, datos del juego, mapas compartidos, subtítulos (quién habla).
+3. Código: hecho lo que se ve en un teléfono (`trucos/es/codigo.txt`): toda la app de Android (controles táctiles, lanzador, copias, importador de MCC, actualizador), `menu_functions.c` y sus `.inc` (ajustes, sala, amigos, grupo, cooperativo, 2V2, emparejamiento, controles del anfitrión, buscador de servidores, conexión, teclas, mods...), pausa de MCC, teclado, chat, grupo, votaciones, controles y reglas del anfitrión, Royale, espectador, enlace Spartan, datos del juego, mapas compartidos, subtítulos (quién habla).
+   - Ojo con lo que va por la red o se busca letra por letra: "Co-op", "Co-op %s", "Co-op " (browser_coop_difficulty), la descripción del juego que ven los amigos en lobby_menu.inc ("OpenH1 %ld Tick...", "%s on %s", "Campaign on %s"). `codigo_es.py` solo detecta las comparaciones con strcmp y parecidas: antes de traducir algo de una tabla, mirar dónde se usa.
    - Quedan en inglés a propósito: los nombres que también son claves (`server_gametypes.c`, `game_modes_gametypes`, los de las listas de `matchmaking.c`, `host_game_difficulty_names`, que lee la consola), los nombres de mapas, las respuestas a comandos de consola y servidor dedicado, los registros (`platform_log`, `error`), las descripciones de `port_config.c` (config.toml) y lo que solo existe fuera de Android (`first_start.c`, VR: `basic_training.c`, `vr_*.c`, `benchmark.c`).
 
 ## Reglas

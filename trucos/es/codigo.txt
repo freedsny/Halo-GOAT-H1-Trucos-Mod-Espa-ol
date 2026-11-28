@@ -1330,8 +1330,8 @@ No link is copied. Copy\r\nthe invite link you were\r\nsent, then PASTE LINK.
 = No hay enlace copiado.\r\nCopia el enlace que te\r\nmandaron y elige PEGAR\r\nENLACE.
 That link can't be joined.\r\nCopy the whole invite link\r\nagain, or ask the host for\r\na new one.
 = No se puede entrar con ese\r\nenlace. Copialo entero\r\notra vez, o pidele al\r\nanfitrion uno nuevo.
-Co-op ¶
-= Cooperativo ¶
+# ("Co-op " queda: browser_coop_difficulty lo busca al principio del tipo de juego
+# que llega por la red, "Co-op Heroic")
 HOST CO-OP
 = CREAR COOPERATIVO
 HOST & MORE
@@ -2387,3 +2387,1274 @@ The package could not be installed. Nothing was installed.
 = El paquete no se pudo instalar. No se instalo nada.
 The map was installed, but its verified identity could not be bound to this game. Join again to retry.
 = El mapa se instalo, pero su identidad verificada no se pudo asociar a esta partida. Entra otra vez para reintentar.
+
+## port/linux/game/campaign_menu.inc
+MISSION %02d
+= MISION %02d
+Saved game in progress, on ¶
+= Partida guardada en curso, en ¶
+Not yet beaten.
+= Todavia sin pasar.
+Beaten on ¶
+= Pasada en ¶
+No mission beaten yet, of %d.
+= Ninguna mision pasada todavia, de %d.
+All %d missions beaten.
+= Las %d misiones pasadas.
+%d of %d missions beaten.
+= %d de %d misiones pasadas.
+ In progress: ¶
+=  En curso: ¶
+, on ¶
+= , en ¶
+Co-op
+= Cooperativo
+Play the campaign with a friend: online with your invite link, or split screen with a controller for player 2.
+= Juega la campana con un amigo: en linea con tu enlace de invitacion, o en pantalla dividida con un control para el jugador 2.
+Campaign
+= Campana
+BEATEN ON %s
+= PASADA EN %s
+CUSTOM MISSION
+= MISION PERSONALIZADA
+CUSTOM
+= PERSONALIZADA
+Put Custom Edition campaign maps in your custom_maps folder to play them here.
+= Pon mapas de campana de Custom Edition en tu carpeta custom_maps para jugarlos aqui.
+CONTINUE  \xB7  MISSION %02d
+= CONTINUAR  \xB7  MISION %02d
+%a-button RESUME
+= %a-button CONTINUAR
+%a-button SELECT
+= %a-button ELEGIR
+CUSTOM MISSION: ¶
+= MISION PERSONALIZADA: ¶
+Restart ¶
+= Reiniciar ¶
+?\r\nYour progress in it will be lost.
+= ?\r\nSe perdera lo que avanzaste en ella.
+NOT YET BEATEN
+= TODAVIA SIN PASAR
+From your custom_maps folder.
+= De tu carpeta custom_maps.
+
+## port/linux/game/controller_layout_menu.inc
+Test controller
+= Probar control
+NOT DESCRIBED
+= SIN DESCRIBIR
+Controller
+= Control
+NO CONTROLLER
+= SIN CONTROL
+Connect a controller.
+= Conecta un control.
+Prompts show it as %s.
+= Los avisos lo muestran como %s.
+Prompts name it %s.
+= Los avisos lo llaman %s.
+SQUARE
+= CUADRADO
+ROUND
+= REDONDO
+Prompts draw its symbol in place of its words. Each controller keeps its own.
+= Los avisos dibujan su simbolo en vez de sus palabras. Cada control guarda el suyo.
+BUTTON LEGEND
+= LEYENDA DEL BOTON
+BUTTON NAME
+= NOMBRE DEL BOTON
+1 to 3 letters, digits or signs, drawn in its symbol
+= De 1 a 3 letras, numeros o signos, dibujados en su simbolo
+Its name in Button Remapping and the prompts' words
+= Su nombre en Cambiar botones y en las palabras de los avisos
+NONE CONNECTED
+= NINGUNO CONECTADO
+NO BUTTONS DESCRIBED
+= NINGUN BOTON DESCRITO
+%d BUTTON%s DESCRIBED
+= %d DESCRITO%s
+ONE REFUSED
+= UNO RECHAZADO
+ALL READ
+= TODOS LEIDOS
+%d DIFFER
+= %d DISTINTOS
+SAME AS YOURS
+= IGUAL A LA TUYA
+SAVED WITH BINDINGS
+= GUARDADA CON SUS BOTONES
+SAVED
+= GUARDADA
+NOT SAVED
+= SIN GUARDAR
+This layout's bindings are the same as yours.
+= Los botones de esta distribucion son iguales a los tuyos.
+This layout came with its owner's bindings: %d of your buttons would change. Yours stay unless you choose its.
+= Esta distribucion trae los botones de su dueno: %d de tus botones cambiarian. Los tuyos se quedan a menos que elijas los suyos.
+A file was refused, and nothing of it used: %s.|Fix it or copy it again.
+= Un archivo se rechazo y no se uso nada de el: %s.|Arreglalo o copialo otra vez.
+
+## port/linux/game/coop_menu.inc
+TURN ON INTERNET PLAY
+= ACTIVAR JUEGO POR INTERNET
+SHOW PUBLIC GAMES
+= MOSTRAR PARTIDAS PUBLICAS
+RETRY
+= REINTENTAR
+SHOW ME ONLINE
+= MOSTRARME EN LINEA
+HOST CO-OP
+= CREAR COOPERATIVO
+TURN IT ON
+= ACTIVARLO
+SHOW THEM
+= MOSTRARLAS
+, continuing its saved game
+= , siguiendo su partida guardada
+# ("Co-op %s" y "Co-op" quedan: es el tipo de juego que va por la red, y los
+# demas lo buscan con strstr)
+Your friend
+= Tu amigo
+%s is hosting. JOIN takes you into their game.
+= %s es el anfitrion. ENTRAR te lleva a su partida.
+Couldn't reach %s. Try again in a moment.
+= No se pudo llegar a %s. Intentalo otra vez en un momento.
+Joining %s...
+= Entrando con %s...
+Internet play is off, so no co-op games can be found.\r\nTurn it on to see your friends' games and everyone's.
+= El juego por Internet esta apagado, asi que no se encuentran partidas cooperativas.\r\nActivalo para ver las de tus amigos y las de todos.
+Looking for co-op games...
+= Buscando partidas cooperativas...
+Can't reach the game list.\r\nCheck your internet connection, then retry.
+= No se llega a la lista de partidas.\r\nRevisa tu conexion a Internet y reintenta.
+No friends are hosting co-op right now,\r\nand public games are hidden.
+= Ningun amigo tiene una partida cooperativa ahora,\r\ny las partidas publicas estan ocultas.
+No friends are hosting co-op right now,\r\nand there are no public co-op games.\r\nHost one, and your friends will see it here.
+= Ningun amigo tiene una partida cooperativa ahora,\r\ny no hay partidas cooperativas publicas.\r\nCrea una, y tus amigos la veran aqui.
+%d FRIEND'S GAME    %d PUBLIC
+= %d DE UN AMIGO    %d PUBLICAS
+%d FRIENDS' GAMES    %d PUBLIC
+= %d DE AMIGOS    %d PUBLICAS
+Internet play is off, so only players on your network can join.
+= El juego por Internet esta apagado, asi que solo pueden entrar los jugadores de tu red.
+Can't reach the game list, so nobody can find your game. Check your internet.
+= No se llega a la lista de partidas, asi que nadie puede encontrar tu partida. Revisa tu Internet.
+Your game isn't listed: public games are turned off.
+= Tu partida no aparece en la lista: las partidas publicas estan apagadas.
+You appear offline, so your friends can't see your game.
+= Apareces sin conexion, asi que tus amigos no ven tu partida.
+You have no friends added yet. Copy your invite link and send it.
+= Todavia no tienes amigos agregados. Copia tu enlace de invitacion y envialo.
+NOT LISTED: internet play is off.
+= FUERA DE LA LISTA: el juego por Internet esta apagado.
+INVITE ONLY: only people with your link can join.
+= SOLO CON INVITACION: solo entran quienes tengan tu enlace.
+LISTED: anyone can find it in Co-op, JOIN.
+= EN LA LISTA: cualquiera la encuentra en Cooperativo, ENTRAR.
+ANYONE CAN JOIN: listing your game...
+= CUALQUIERA PUEDE ENTRAR: poniendo tu partida en la lista...
+FRIENDS CAN JOIN: 1 friend online sees it.
+= LOS AMIGOS PUEDEN ENTRAR: 1 amigo en linea la ve.
+FRIENDS CAN JOIN: %d friends online see it.
+= LOS AMIGOS PUEDEN ENTRAR: %d amigos en linea la ven.
+FRIENDS CAN JOIN: no friend is online yet.
+= LOS AMIGOS PUEDEN ENTRAR: todavia no hay amigos en linea.
+Invite link: %s
+= Enlace de invitacion: %s
+
+## port/linux/game/doubles_browser.inc
+PRO 2V2 CRISPY
+= PRO 2V2 PRECISO
+PRO 2V2 CLASSIC
+= PRO 2V2 CLASICO
+None of %s's maps is in your maps folder.\r\nCopy the multiplayer maps there.
+= Ninguno de los mapas de %s esta en tu carpeta de mapas.\r\nCopia ahi los mapas multijugador.
+No %s games right now.\r\nHost one, and others find it.
+= No hay partidas de %s ahora.\r\nCrea una, y los demas la encuentran.
+CLASSIC
+= CLASICO
+CRISPY
+= PRECISO
+CRISPY \x00B7 120 TICK \x00B7 INSTANT AIM ON
+= PRECISO \x00B7 120 TICK \x00B7 PUNTERIA INSTANTANEA SI
+CLASSIC \x00B7 120 TICK \x00B7 INSTANT AIM OFF
+= CLASICO \x00B7 120 TICK \x00B7 PUNTERIA INSTANTANEA NO
+IN PRO 2V2
+= EN PRO 2V2
+Internet play is off.
+= El juego por Internet esta apagado.
+Friends belong to a player profile.
+= Los amigos son de un perfil de jugador.
+No friends online. Add them in Multiplayer, Friends.
+= No hay amigos en linea. Agregalos en Multijugador, Amigos.
+ (in a 2v2 of this kind)
+=  (en un 2v2 de este tipo)
+A JOIN, X INVITE
+= A ENTRAR, X INVITAR
+A JOIN
+= A ENTRAR
+A INVITE
+= A INVITAR
+Joining %s...
+= Entrando con %s...
+Invited %s to your party.
+= Invitaste a %s a tu grupo.
+Pro 2v2 Crispy
+= Pro 2v2 Preciso
+Pro 2v2 Classic
+= Pro 2v2 Clasico
+CANCEL SEARCH
+= CANCELAR BUSQUEDA
+FIND GAME
+= BUSCAR PARTIDA
+
+## port/linux/game/friends_menu.inc
+, appearing offline
+= , se muestra sin conexion
+, hosting
+= , es anfitrion
+, in a party
+= , en un grupo
+, joinable
+= , se puede entrar
+, invites
+= , invita
+Invites you
+= Te invita
+Hosting
+= Es anfitrion
+Joining a game
+= Entrando a una partida
+In a game
+= En una partida
+In a party
+= En un grupo
+Online
+= En linea
+NO PROFILE
+= SIN PERFIL
+Wants to be friends
+= Quiere ser tu amigo
+Offline
+= Sin conexion
+Request sent
+= Solicitud enviada
+OpenCE player
+= Jugador de OpenCE
+No friend code
+= Sin codigo de amigo
+Friend
+= Amigo
+Played %s
+= Jugo %s
+Blocked
+= Bloqueado
+YOUR PROFILE
+= TU PERFIL
+No player profile
+= Sin perfil de jugador
+Friends belong to a player profile. Make one in Settings first.
+= Los amigos son de un perfil de jugador. Crea uno primero en Ajustes.
+Offline: internet play is off
+= Sin conexion: el juego por Internet esta apagado
+Friends see you online
+= Tus amigos te ven en linea
+You appear offline
+= Apareces sin conexion
+Send your friends your code. They add you with ADD BY CODE, or from Recent Players after a game together.
+= Envia tu codigo a tus amigos. Te agregan con AGREGAR POR CODIGO, o desde Jugadores recientes despues de jugar juntos.
+FRIEND, ONLINE
+= AMIGO, EN LINEA
+Hosting a game
+= Tiene una partida
+In a party of %d
+= En un grupo de %d
+In the menus
+= En los menus
+Invites you to their party: JOIN to go with them.
+= Te invita a su grupo: ENTRAR para ir con el.
+%s (%d of %d).
+= %s (%d de %d).
+JOIN to party up: you go with them to every game they play.
+= ENTRAR para unirte: vas con el a cada partida que juegue.
+FRIEND REQUEST
+= SOLICITUD DE AMISTAD
+ACCEPT, and you see each other online. Their code: %s.
+= ACEPTAR, y se ven en linea. Su codigo: %s.
+FRIEND
+= AMIGO
+Their code: %s.
+= Su codigo: %s.
+REQUEST SENT
+= SOLICITUD ENVIADA
+Waiting for them
+= Esperando su respuesta
+It's sent again while you play, until they accept. Code: %s.
+= Se vuelve a enviar mientras juegas, hasta que acepte. Codigo: %s.
+RECENT PLAYER
+= JUGADOR RECIENTE
+An OpenCE player: OpenCE has no friend codes, so they can't be added.
+= Un jugador de OpenCE: OpenCE no tiene codigos de amigo, asi que no se puede agregar.
+No friend code: they played on an older version of GOAT H1 or Halo, so they can't be added.
+= Sin codigo de amigo: jugo con una version vieja de GOAT H1 o de Halo, asi que no se puede agregar.
+Already your friend. %s
+= Ya es tu amigo. %s
+%s. ADD FRIEND sends a friend request.
+= %s. AGREGAR AMIGO envia una solicitud de amistad.
+ADD FRIEND sends a friend request.
+= AGREGAR AMIGO envia una solicitud de amistad.
+BLOCKED
+= BLOQUEADO
+Their requests and invites are let go. UNBLOCK to allow them again.
+= Sus solicitudes e invitaciones se ignoran. DESBLOQUEAR para permitirlas otra vez.
+Them
+= Esa persona
+%d OF %d ONLINE
+= %d DE %d EN LINEA
+YOUR FRIEND CODE
+= TU CODIGO DE AMIGO
+Internet play is off. Turn it on in Settings, Online.
+= El juego por Internet esta apagado. Activalo en Ajustes, En linea.
+Connecting...
+= Conectando...
+Can't reach your friends. Check your internet.
+= No se llega a tus amigos. Revisa tu Internet.
+You appear offline: friends can't see you.
+= Apareces sin conexion: tus amigos no te ven.
+Only your friends see where you are.
+= Solo tus amigos ven donde estas.
+Press REMOVE again to remove %s.
+= Pulsa QUITAR otra vez para quitar a %s.
+Press BLOCK again to block %s.
+= Pulsa BLOQUEAR otra vez para bloquear a %s.
+Your code is copied: paste it to your friends.
+= Tu codigo se copio: pegaselo a tus amigos.
+Friends see you online again.
+= Tus amigos te ven en linea otra vez.
+You appear offline: friends can't see you're on.
+= Apareces sin conexion: tus amigos no ven que estas jugando.
+Joining %s's party...
+= Entrando al grupo de %s...
+Invited %s to your party.
+= Invitaste a %s a tu grupo.
+You and %s are friends.
+= %s y tu son amigos.
+Friend request sent to %s.
+= Solicitud de amistad enviada a %s.
+Ignored %s's request.
+= Ignoraste la solicitud de %s.
+Request cancelled.
+= Solicitud cancelada.
+Removed %s.
+= Quitaste a %s.
+Blocked %s: no requests or invites from them.
+= Bloqueaste a %s: no recibiras sus solicitudes ni invitaciones.
+Unblocked %s.
+= Desbloqueaste a %s.
+1 REQUEST
+= 1 SOLICITUD
+%d REQUESTS
+= %d SOLICITUDES
+%d ONLINE
+= %d EN LINEA
+NO PLAYER PROFILE
+= SIN PERFIL DE JUGADOR
+Make a profile in\r\nSettings first.
+= Crea primero un perfil\r\nen Ajustes.
+INTERNET PLAY IS OFF
+= JUEGO POR INTERNET APAGADO
+Turn it on in Settings,\r\nOnline.
+= Activalo en Ajustes,\r\nEn linea.
+YOUR CODE: %s
+= TU CODIGO: %s
+Send it to friends, or add\r\nsomeone you played with.
+= Envialo a tus amigos, o\r\nagrega a alguien con quien\r\njugaste.
+%d friend request%s waiting.\r\nYour code: %s
+= %d pedido%s de amistad esperando.\r\nTu codigo: %s
+Your code: %s
+= Tu codigo: %s
+
+## port/linux/game/host_controls_menu.inc
+Red
+= Rojo
+Blue
+= Azul
+HOST
+= ANFITRION
+BOT
+= BOT
+OPENCE
+= OPENCE
+The server can't be asked now.
+= Ahora no se le puede preguntar al servidor.
+END GAME NOW
+= TERMINAR LA PARTIDA YA
+PRESS AGAIN
+= PULSA OTRA VEZ
+Ends the game now, as its time limit does: the scores, then the lobby, with the playlist's next game if there is one.
+= Termina la partida ahora, como su limite de tiempo: los puntajes, luego la sala, con la siguiente partida de la lista si hay una.
+RESTART ROUND
+= REINICIAR RONDA
+Ends the game and starts it again on this map and gametype, after a moment in the lobby. Scores start over.
+= Termina la partida y la empieza otra vez en este mapa y tipo de juego, despues de un momento en la sala. Los puntajes empiezan de cero.
+CHANGE LEVEL...
+= CAMBIAR NIVEL...
+Pick the level and difficulty this lobby plays.
+= Elige el nivel y la dificultad que juega esta sala.
+Pick another level and difficulty: now, or after this level.
+= Elige otro nivel y otra dificultad: ahora, o despues de este nivel.
+CHANGE MAP...
+= CAMBIAR MAPA...
+Pick the map and gametype this lobby plays, or build a playlist.
+= Elige el mapa y el tipo de juego que juega esta sala, o arma una lista de juego.
+Pick the next map and gametype: now, or after this game. Or build a playlist.
+= Elige el siguiente mapa y tipo de juego: ahora, o despues de esta partida. O arma una lista de juego.
+CHANGE RULES...
+= CAMBIAR REGLAS...
+The vehicles, starting weapons, shields and more of the lobby's game.
+= Los vehiculos, las armas iniciales, los escudos y mas de la partida de la sala.
+The vehicles, starting weapons, shields and more, while the game plays. Or save them as a gametype.
+= Los vehiculos, las armas iniciales, los escudos y mas, mientras se juega. O guardalos como tipo de juego.
+SHUFFLE TEAMS
+= MEZCLAR EQUIPOS
+BALANCE TEAMS
+= EQUILIBRAR EQUIPOS
+Puts the players on teams at random, as many on each.
+= Pone a los jugadores en equipos al azar, la misma cantidad en cada uno.
+Puts the players on teams at random, as many on each. Those who move die and respawn.
+= Pone a los jugadores en equipos al azar, la misma cantidad en cada uno. Los que se mueven mueren y reaparecen.
+Evens the teams' numbers, moving as few players as it can.
+= Iguala la cantidad de jugadores de los equipos, moviendo a los menos posibles.
+Evens the teams' numbers, and their scores. Those who move die and respawn.
+= Iguala la cantidad de jugadores de los equipos, y sus puntos. Los que se mueven mueren y reaparecen.
+ANNOUNCE...
+= ANUNCIAR...
+Type a message every player sees, as a server notice. Enter sends it.
+= Escribe un mensaje que vean todos los jugadores, como aviso del servidor. Enter lo envia.
+SCORE LIMIT
+= LIMITE DE PUNTOS
+%ld NEXT GAME
+= %ld LA PROXIMA
+The score to win. Changes the lobby's game now.
+= Los puntos para ganar. Cambia la partida de la sala ahora.
+The score to win, from the next game: the game being played keeps its own.
+= Los puntos para ganar, desde la proxima partida: la que se esta jugando conserva los suyos.
+TIME LIMIT
+= LIMITE DE TIEMPO
+%d MIN NEXT GAME
+= %d MIN LA PROXIMA
+%d MIN
+= %d MIN
+NONE NEXT GAME
+= NINGUNO LA PROXIMA
+NONE
+= NINGUNO
+The game's length. Changes the lobby's game now.
+= La duracion de la partida. Cambia la partida de la sala ahora.
+The game's length, from the next game: the game being played keeps its own.
+= La duracion de la partida, desde la proxima: la que se esta jugando conserva la suya.
+PASSWORD
+= CONTRASENA
+Players from the server browser need it to join. Changes at once; those in the game stay.
+= Los jugadores del buscador de servidores la necesitan para entrar. Cambia al instante; los que estan en la partida se quedan.
+LOCK TEAMS
+= BLOQUEAR EQUIPOS
+ON
+= SI
+OFF
+= NO
+Players can't switch teams in the lobby. You can still move anyone, and yourself.
+= Los jugadores no pueden cambiar de equipo en la sala. Tu si puedes mover a cualquiera, y a ti mismo.
+ALLOW VOTEKICK
+= PERMITIR VOTAR EXPULSIONES
+Players may vote to kick a player, from the scoreboard. You can always kick.
+= Los jugadores pueden votar para expulsar a alguien, desde la tabla de puntajes. Tu siempre puedes expulsar.
+LISTING
+= LISTADO
+PRIVATE
+= PRIVADA
+PUBLIC
+= PUBLICA
+Only players with your invite link can join.
+= Solo entran los jugadores con tu enlace de invitacion.
+Listed in everyone's server browser.
+= Aparece en el buscador de servidores de todos.
+MAX PLAYERS
+= MAXIMO DE JUGADORES
+The most players who can be in the game (%d are in it now).
+= La mayor cantidad de jugadores que pueden estar en la partida (ahora hay %d).
+ALLOW OPENCE PLAYERS
+= PERMITIR JUGADORES DE OPENCE
+Players of OpenCE may join from now on, playing at 30 ticks. Those in the game stay.
+= Los jugadores de OpenCE pueden entrar desde ahora, jugando a 30 ticks. Los que estan en la partida se quedan.
+VEHICLE HIJACKING
+= ROBAR VEHICULOS
+Players hold the action button beside an enemy's Ghost, Warthog or landed Banshee to throw the rider out and take it. Changes at once, for everyone.
+= Los jugadores mantienen el boton de accion al lado del Ghost, el Warthog o la Banshee aterrizada de un enemigo para sacarlo y quedarse con el. Cambia al instante, para todos.
+SPARTAN LINK
+= ENLACE SPARTAN
+Players may show their teammates' views beside the motion tracker. Off, nobody's shows. In a game under way, from the next game.
+= Los jugadores pueden ver la vista de sus companeros al lado del radar. Apagado, no se ve la de nadie. En una partida en curso, desde la proxima.
+LOBBY TEXT CHAT
+= CHAT DE TEXTO EN LA SALA
+Everyone in the lobby can type to everyone, before and after a game. Changes at once, for everyone.
+= Todos en la sala pueden escribirse, antes y despues de una partida. Cambia al instante, para todos.
+LOBBY VOICE CHAT
+= CHAT DE VOZ EN LA SALA
+Everyone in the lobby can hear everyone, before and after a game. Changes at once, for everyone.
+= Todos en la sala pueden oirse, antes y despues de una partida. Cambia al instante, para todos.
+The password is changed.
+= La contrasena se cambio.
+The game has no password.
+= La partida no tiene contrasena.
+Everyone sees your message.
+= Todos ven tu mensaje.
+Nobody else sees a message now.
+= Ahora nadie mas ve un mensaje.
+Saved: MAPS and the playlist offer it.
+= Guardado: MAPAS y la lista de juego lo ofrecen.
+The server shuffles the teams.
+= El servidor mezcla los equipos.
+The server balances the teams.
+= El servidor equilibra los equipos.
+The teams are even already.
+= Los equipos ya estan parejos.
+%s player moved.
+= %s jugador movido.
+%s players moved.
+= %s jugadores movidos.
+It changes from the next game.
+= Cambia desde la proxima partida.
+CURRENT \x00B7 %s
+= ACTUAL \x00B7 %s
+Easy
+= Facil
+Normal
+= Normal
+Heroic
+= Heroico
+Legendary
+= Legendario
+PLAYER
+= JUGADOR
+TEAM
+= EQUIPO
+SCORE
+= PUNTOS
+PING
+= PING
+SETTING
+= AJUSTE
+MAP
+= MAPA
+GAMETYPE
+= TIPO DE JUEGO
+BANNED
+= VETADO
+WHEN
+= CUANDO
+BOTS
+= BOTS
+RULE
+= REGLA
+LEVEL
+= NIVEL
+DIFFICULTY
+= DIFICULTAD
+PLAYING
+= JUGANDO
+CUSTOM EDITION
+= CUSTOM EDITION
+NEXT: %s
+= SIGUIENTE: %s
+CAN'T BE PLAYED
+= NO SE PUEDE JUGAR
+ \x00B7 NEXT
+=  \x00B7 SIGUIENTE
+KICK
+= EXPULSAR
+BAN...
+= VETAR...
+MOVE TO RED
+= PASAR A ROJO
+MOVE TO BLUE
+= PASAR A AZUL
+MUTE...
+= SILENCIAR...
+UNMUTE
+= QUITAR SILENCIO
+TELEPORT...
+= TELETRANSPORTAR...
+BRING TO ME
+= TRAERLO A MI
+GO TO %s
+= IR CON %s
+UNBAN
+= QUITAR VETO
+BAN FOR AN HOUR
+= VETAR UNA HORA
+BAN FOR A DAY
+= VETAR UN DIA
+BAN FOR GOOD
+= VETAR PARA SIEMPRE
+WHY: %s
+= POR QUE: %s
+ADD A REASON
+= AGREGAR UN MOTIVO
+MUTE FOR 10 MINUTES
+= SILENCIAR 10 MINUTOS
+MUTE FOR AN HOUR
+= SILENCIAR UNA HORA
+MUTE FOR A DAY
+= SILENCIAR UN DIA
+CANCEL
+= CANCELAR
+CANCEL CHANGE
+= CANCELAR CAMBIO
+PLAY IN LOBBY
+= JUGAR EN LA SALA
+PLAY NOW
+= JUGAR AHORA
+AFTER THIS LEVEL
+= DESPUES DE ESTE NIVEL
+AFTER THIS GAME
+= DESPUES DE ESTA PARTIDA
+ADD TO PLAYLIST
+= AGREGAR A LA LISTA
+REMOVE
+= QUITAR
+CLEAR PLAYLIST
+= VACIAR LA LISTA
+REMOVE BOT
+= QUITAR BOT
+Players
+= Jugadores
+Choose a player to kick, ban, move or mute them.
+= Elige un jugador para expulsarlo, vetarlo, moverlo o silenciarlo.
+Your player
+= Tu jugador
+A bot
+= Un bot
+%s%s team
+= %sEquipo %s
+For how long? They can't join until then.
+= Por cuanto tiempo? No podra entrar hasta entonces.
+For how long? No chat or voice.
+= Por cuanto tiempo? Sin chat ni voz.
+Bring them beside you, or go to them.
+= Traelo a tu lado, o ve con el.
+Players move teams only when everyone is on GOAT H1.
+= Los jugadores solo cambian de equipo cuando todos estan en GOAT H1.
+Players can't move teams in a Legacy game.
+= En una partida clasica los jugadores no pueden cambiar de equipo.
+Game
+= Partida
+Change the next game before it starts.
+= Cambia la siguiente partida antes de que empiece.
+Change the game while it plays. Choose a row to see what it does.
+= Cambia la partida mientras se juega. Elige una fila para ver que hace.
+Levels
+= Niveles
+Choose the difficulty (left and right), then a level: play it now, or after this one.
+= Elige la dificultad (izquierda y derecha) y luego un nivel: juegalo ahora, o despues de este.
+\r\nCustom Edition
+= \r\nCustom Edition
+Press PLAY NOW again: this level ends for everyone, and this one starts from the lobby.
+= Pulsa JUGAR AHORA otra vez: este nivel termina para todos, y el elegido empieza desde la sala.
+Play it in this lobby.
+= Juegalo en esta sala.
+Play it now, or after this level in place of the next one.
+= Juegalo ahora, o despues de este nivel en lugar del siguiente.
+Maps
+= Mapas
+%ld more maps aren't listed: the list holds %d.
+= %ld mapas mas no aparecen: la lista tiene %d.
+Choose the gametype (left and right), then a map: play it now, after this game, or add it to the playlist.
+= Elige el tipo de juego (izquierda y derecha) y luego un mapa: juegalo ahora, despues de esta partida, o agregalo a la lista.
+CURRENT keeps this game's gametype, score, time and rules. Choose a map, or another gametype (left and right).
+= ACTUAL conserva el tipo de juego, los puntos, el tiempo y las reglas de esta partida. Elige un mapa, u otro tipo de juego (izquierda y derecha).
+Press PLAY NOW again: this game ends, with no scores, and this one starts.
+= Pulsa JUGAR AHORA otra vez: esta partida termina, sin puntajes, y la elegida empieza.
+Play it here, or add it to the playlist.
+= Juegala aqui, o agregala a la lista.
+Play it now, next, or add it to the playlist.
+= Juegala ahora, despues, o agregala a la lista.
+Next level
+= Siguiente nivel
+Starting now.
+= Empieza ahora.
+Plays after this level, in place of the campaign's next one.
+= Se juega despues de este nivel, en lugar del siguiente de la campana.
+The campaign's next level plays after this one. Pick another from MAPS.
+= Despues de este se juega el siguiente nivel de la campana. Elige otro en MAPAS.
+Playlist
+= Lista de juego
+After each game the next one loads. Choose a game to play it, or take it out.
+= Despues de cada partida carga la siguiente. Elige una partida para jugarla, o sacala.
+Add games from MAPS: after each game the next one loads.
+= Agrega partidas desde MAPAS: despues de cada partida carga la siguiente.
+Next game
+= Siguiente partida
+Plays after this game. The playlist goes on after it.
+= Se juega despues de esta partida. La lista sigue despues.
+Game %d
+= Partida %d
+Press again to take every game out.
+= Pulsa otra vez para sacar todas las partidas.
+Play it in this lobby, or take it out.
+= Juegala en esta sala, o sacala.
+Play it now or next, or take it out.
+= Juegala ahora o despues, o sacala.
+Rules
+= Reglas
+The lobby's game's rules. B goes back to GAME.
+= Las reglas de la partida de la sala. B vuelve a PARTIDA.
+Change the rules while the game plays. B goes back to GAME.
+= Cambia las reglas mientras se juega. B vuelve a PARTIDA.
+Press again: those who move die and respawn.
+= Pulsa otra vez: los que se mueven mueren y reaparecen.
+A bot%s%s%s
+= Un bot%s%s%s
+Take it out of the game: one bot fewer plays.
+= Sacalo de la partida: juega un bot menos.
+The matchmaking playlist keeps its bots.
+= La lista de emparejamiento conserva sus bots.
+Bots
+= Bots
+Bots do not play Race: these apply from the next game.
+= Los bots no juegan Carrera: esto vale desde la proxima partida.
+Change the bots before the game starts. Choose a bot to take it out.
+= Cambia los bots antes de que empiece la partida. Elige un bot para sacarlo.
+Change the bots while the game plays. Choose a bot to take it out.
+= Cambia los bots mientras se juega. Elige un bot para sacarlo.
+Banned %s
+= Vetado %s
+Banned by hand in bans.txt
+= Vetado a mano en bans.txt
+Bans
+= Vetos
+Players you ban are listed here. They can't join your games until you unban them.
+= Aqui salen los jugadores que vetas. No pueden entrar a tus partidas hasta que les quites el veto.
+%d %s   %ld TICK%s
+= %d %s   %ld TICK%s
+PLAYERS
+= JUGADORES
+   LOBBY
+=    SALA
+%d %s   LEGACY%s
+= %d %s   CLASICO%s
+The game is over.
+= La partida termino.
+No one is banned.
+= No hay nadie vetado.
+The campaign's next level plays after this one: pick another from MAPS.
+= Despues de este se juega el siguiente nivel de la campana: elige otro en MAPAS.
+No games yet: add them from MAPS.
+= Todavia no hay partidas: agregalas desde MAPAS.
+Nothing here.
+= No hay nada aqui.
+The lobby plays it now.
+= La sala lo juega ahora.
+The server plays it now.
+= El servidor lo juega ahora.
+It plays after this game.
+= Se juega despues de esta partida.
+It plays after this level.
+= Se juega despues de este nivel.
+%s was kicked.
+= %s fue expulsado.
+%s is banned for an hour.
+= %s esta vetado por una hora.
+%s is banned for a day.
+= %s esta vetado por un dia.
+%s is banned.
+= %s esta vetado.
+%s is muted for 10 minutes.
+= %s esta silenciado por 10 minutos.
+%s is muted for an hour.
+= %s esta silenciado por una hora.
+%s is muted for a day.
+= %s esta silenciado por un dia.
+%s can talk again.
+= %s puede hablar otra vez.
+%s was brought to you.
+= %s fue traido a tu lado.
+You went to %s.
+= Fuiste con %s.
+%s moves to Red.
+= %s pasa a Rojo.
+%s moves to Blue.
+= %s pasa a Azul.
+Choose a gametype (left and right) to add this map to the playlist.
+= Elige un tipo de juego (izquierda y derecha) para agregar este mapa a la lista.
+Added to the server's rotation.
+= Agregado a la rotacion del servidor.
+Added: the playlist has %s games.
+= Agregado: la lista tiene %s partidas.
+Taken out of the playlist.
+= Sacado de la lista.
+The playlist is empty.
+= La lista esta vacia.
+The change is cancelled.
+= El cambio se cancelo.
+%s left the game.
+= %s salio de la partida.
+%s can join again.
+= %s puede entrar otra vez.
+ team
+=  (equipo)
+
+## port/linux/game/lobby_menu.inc
+# (quedan en ingles "Co-op", "Easy"..., "Co-op %s", "OpenH1 %ld Tick...", "Legacy...",
+# "%s on %s" y "Campaign on %s": es lo que ven los amigos y lo que el 2V2 y el
+# cooperativo buscan con strstr)
+HOST
+= ANFITRION
+BOT
+= BOT
+PARTY
+= GRUPO
+GOAT H1
+= GOAT H1
+OPENCE
+= OPENCE
+SPLIT SCREEN
+= PANTALLA DIVIDIDA
+%s's game
+= Partida de %s
+Zombies chosen at the start
+= Zombis elegidos al empezar
+A kill with each weapon
+= Una baja con cada arma
+%ld captures
+= %ld capturas
+%ld kills
+= %ld bajas
+%ld laps
+= %ld vueltas
+Score to win %ld
+= Puntos para ganar %ld
+%s%d min
+= %s%d min
+EASY
+= FACIL
+NORMAL
+= NORMAL
+HEROIC
+= HEROICO
+LEGENDARY
+= LEGENDARIO
+BOT \x00B7 %s
+= BOT \x00B7 %s
+%s \x00B7 1 player
+= %s \x00B7 1 jugador
+%s \x00B7 %d players
+= %s \x00B7 %d jugadores
+Offline with bots
+= Sin conexion, con bots
+Offline
+= Sin conexion
+%s\n1 player
+= %s\n1 jugador
+%s\n%d players
+= %s\n%d jugadores
+Dedicated server
+= Servidor dedicado
+Internet
+= Internet
+Local network
+= Red local
+%s \x00B7 %s \x00B7 %d of %d players
+= %s \x00B7 %s \x00B7 %d de %d jugadores
+ \x00B7 1 bot
+=  \x00B7 1 bot
+ \x00B7 %d bots
+=  \x00B7 %d bots
+CO-OP
+= COOPERATIVO
+The game starts in %d.
+= La partida empieza en %d.
+The game is starting.
+= La partida esta empezando.
+Invite copied: paste it in a chat to your friends.
+= Invitacion copiada: pegala en un chat para tus amigos.
+Bots play every gametype but Race.
+= Los bots juegan todos los tipos de juego menos Carrera.
+New player: press START.
+= Jugador nuevo: pulsa START.
+Infection: the zombies are chosen when the game starts.
+= Infeccion: los zombis se eligen cuando empieza la partida.
+Waiting for players to join.
+= Esperando a que entren jugadores.
+A dedicated server: it starts once enough players join.
+= Un servidor dedicado: empieza cuando entren suficientes jugadores.
+Another controller: START joins.
+= Otro control: START para entrar.
+STARTING IN %d
+= EMPIEZA EN %d
+Starting in %d
+= Empieza en %d
+STARTING...
+= EMPEZANDO...
+Starting...
+= Empezando...
+Waiting for players
+= Esperando jugadores
+Waiting for the host
+= Esperando al anfitrion
+START GAME
+= EMPEZAR PARTIDA
+1 PLAYER
+= 1 JUGADOR
+%d PLAYERS
+= %d JUGADORES
+%d OF %d
+= %d DE %d
++%d more
+= +%d mas
+LEGACY
+= CLASICO
+%ld TICK
+= %ld TICK
+OPENCE CAN JOIN
+= OPENCE PUEDE ENTRAR
+The campaign, played together.
+= La campana, jugada juntos.
+Take the other team's flag to your base. The most captures wins.
+= Lleva la bandera del otro equipo a tu base. Gana quien capture mas.
+Kill the other team's players. The team with the most kills wins.
+= Elimina a los jugadores del otro equipo. Gana el equipo con mas bajas.
+Kill every other player. The most kills wins.
+= Elimina a todos los demas. Gana quien tenga mas bajas.
+Hold the skull. The longest held wins.
+= Ten la calavera. Gana quien la tenga mas tiempo.
+Hold the hill. The longest held wins.
+= Ten la colina. Gana quien la tenga mas tiempo.
+Drive through every checkpoint. The first around wins.
+= Pasa por todos los puntos de control. Gana el primero en dar la vuelta.
+The zombies infect everyone they kill. Survive to win.
+= Los zombis infectan a todos los que matan. Sobrevive para ganar.
+A new weapon with every kill. The first through them all wins.
+= Un arma nueva con cada baja. Gana el primero en pasar por todas.
+No shields, no radar, one headshot kills. The team with the most kills wins.
+= Sin escudos, sin radar, un tiro a la cabeza mata. Gana el equipo con mas bajas.
+No shields, no radar, one headshot kills. The most kills wins.
+= Sin escudos, sin radar, un tiro a la cabeza mata. Gana quien tenga mas bajas.
+Bot
+= Bot
+Host
+= Anfitrion
+Not yet
+= Todavia no
+%ld ms
+= %ld ms
+Unknown
+= Desconocido
+None
+= Ninguno
+Your party
+= Tu grupo
+You
+= Tu
+A friend of yours.
+= Un amigo tuyo.
+Friend request sent.
+= Solicitud de amistad enviada.
+Wants to be your friend.
+= Quiere ser tu amigo.
+Blocked.
+= Bloqueado.
+UNMUTE
+= QUITAR SILENCIO
+MUTE
+= SILENCIAR
+Turn on Internet play to see your friends online.
+= Activa el juego por Internet para ver a tus amigos en linea.
+Make a profile to have friends.
+= Crea un perfil para tener amigos.
+Reaching your friends...
+= Contactando a tus amigos...
+1 friend online
+= 1 amigo en linea
+%d friends online
+= %d amigos en linea
+No friends online. Copy the invite link for anyone else.
+= No hay amigos en linea. Copia el enlace de invitacion para cualquier otro.
+%s could not be invited. Try again in a moment.
+= No se pudo invitar a %s. Intentalo otra vez en un momento.
+Invited %s to your party: they follow you into this game.
+= Invitaste a %s a tu grupo: te sigue a esta partida.
+Friend request sent to %s.
+= Solicitud de amistad enviada a %s.
+%s unmuted.
+= %s ya no esta silenciado.
+%s muted: you no longer hear their voice, lines or pings.
+= %s silenciado: ya no oyes su voz ni ves sus mensajes ni sus marcas.
+SPLIT
+= DIVIDIDA
+GAME LOBBY
+= SALA DE JUEGO
+RED
+= ROJO
+PLAYERS
+= JUGADORES
+BLUE
+= AZUL
+AGAINST YOU
+= CONTRA TI
+EVEN
+= PAREJOS
+ON
+= SI
+OFF
+= NO
+Text chat is off in this lobby
+= El chat de texto esta apagado en esta sala
+Tap here to chat
+= Toca aqui para chatear
+Press T to chat
+= Pulsa T para chatear
+%white-button Chat
+= %white-button Chat
+%s \x00B7 %s \x00B7 %d/%d players%s\n%s \x00B7 %s \x00B7 %d/%d players\n%s \x00B7 %d/%d players\n%s \x00B7 %d/%d\n%d/%d players\n%d/%d
+= %s \x00B7 %s \x00B7 %d/%d jugadores%s\n%s \x00B7 %s \x00B7 %d/%d jugadores\n%s \x00B7 %d/%d jugadores\n%s \x00B7 %d/%d\n%d/%d jugadores\n%d/%d
+
+## port/linux/game/matchmaking_menu.inc
+CLASSIC
+= CLASICO
+CRISPY
+= PRECISO
+SEARCHING %s
+= BUSCANDO %s
+%d %s with room for you%s.
+= %d %s con cupo para ti%s.
+%d %s, none with room for you%s yet.
+= %d %s, ninguna con cupo para ti%s todavia.
+Looking for %s games. If none is found, you host one.
+= Buscando partidas de %s. Si no se encuentra ninguna, tu creas una.
+JOINING %s
+= ENTRANDO A %s
+%s's game.
+= Partida de %s.
+FINDING A HOST %s
+= BUSCANDO ANFITRION %s
+No game has room. A party member with a better connection hosts one.
+= Ninguna partida tiene cupo. Un miembro del grupo con mejor conexion crea una.
+FOLLOWING %s
+= SIGUIENDO A %s
+Joining the game your party's new leader hosts.
+= Entrando a la partida que crea el nuevo lider de tu grupo.
+HOSTING %s
+= CREANDO %s
+Looking for %d more. Others searching %s join it.
+= Buscando %d mas. Otros que buscan %s entran a ella.
+Full: it starts now.
+= Llena: empieza ahora.
+INTERNET PLAY IS OFF
+= JUEGO POR INTERNET APAGADO
+Turn it on in Settings, Online.
+= Activalo en Ajustes, En linea.
+YOUR LEADER SEARCHES
+= TU LIDER BUSCA
+Your party's leader picks the playlist; you come along.
+= El lider de tu grupo elige la lista; tu vas con el.
+PARTY TOO BIG
+= GRUPO DEMASIADO GRANDE
+%s takes smaller parties. Pick another playlist.
+= %s acepta grupos mas pequenos. Elige otra lista.
+NO PLAYER PROFILE
+= SIN PERFIL DE JUGADOR
+Make a profile in Settings first.
+= Crea primero un perfil en Ajustes.
+COULDN'T START A GAME
+= NO SE PUDO EMPEZAR UNA PARTIDA
+No game for the search could be started. Search again.
+= No se pudo empezar una partida para la busqueda. Busca otra vez.
+SEARCH CANCELLED
+= BUSQUEDA CANCELADA
+NO MULTIPLAYER MAPS
+= SIN MAPAS MULTIJUGADOR
+None of %s's maps is in your maps folder.
+= Ninguno de los mapas de %s esta en tu carpeta de mapas.
+PICK A PLAYLIST
+= ELIGE UNA LISTA
+For your party of %d: a game with room for everyone.
+= Para tu grupo de %d: una partida con cupo para todos.
+A game with room for you, by ping.
+= Una partida con cupo para ti, por ping.
+HOSTING
+= ANFITRION
+SEARCHING
+= BUSCANDO
+PICK A KIND
+= ELIGE UN TIPO
+Its games are listed next. Your party of %d plays as one team.
+= Sus partidas salen a continuacion. Tu grupo de %d juega como un equipo.
+Its games are listed next. Bring a friend in a party as your teammate.
+= Sus partidas salen a continuacion. Trae a un amigo en un grupo como companero.
+game
+= partida
+games
+= partidas
+r party
+=  y tu grupo
+
+## port/linux/game/menu_screen_tall.inc
+SEARCH
+= BUSCAR
+
+## port/linux/game/party_menu.inc
+the game is full (or never opened)
+= la partida esta llena (o nunca se abrio)
+a Legacy game this version cannot join
+= una partida clasica a la que esta version no puede entrar
+not joined (turned away, or no player profile)
+= no entro (lo rechazaron, o no tiene perfil de jugador)
+couldn't reach the host
+= no se llego al anfitrion
+a different version of GOAT H1
+= otra version de GOAT H1
+an older Halo game GOAT H1 can't join
+= un juego de Halo mas viejo al que GOAT H1 no puede entrar
+Someone
+= Alguien
+Party made. Its link is copied:\r\nsend it to your friends.
+= Grupo creado. Su enlace se copio:\r\nenvialo a tus amigos.
+You joined %s's party.
+= Entraste al grupo de %s.
+%s joined the party.
+= %s entro al grupo.
+%s left the party.
+= %s salio del grupo.
+Lost contact with %s.
+= Se perdio el contacto con %s.
+You lead the party now.
+= Ahora tu eres el lider del grupo.
+%s leads the party now.
+= Ahora %s es el lider del grupo.
+The leader ended the party.
+= El lider termino el grupo.
+You ended the party.
+= Terminaste el grupo.
+You left the party.
+= Saliste del grupo.
+That party is full.
+= Ese grupo esta lleno.
+Couldn't reach that party.\r\nIt may have ended: ask for\r\na new party link.
+= No se llego a ese grupo.\r\nPudo terminar: pide un\r\nenlace de grupo nuevo.
+%s is on a different\r\nversion of GOAT H1. Update\r\nboth to play together.
+= %s tiene otra version\r\nde GOAT H1. Actualicen\r\nlos dos para jugar juntos.
+%s couldn't join:\r\n%s.
+= %s no pudo entrar:\r\n%s.
+Joining...
+= Entrando...
+Another version
+= Otra version
+Joining a game...
+= Entrando a una partida...
+Ready
+= Listo
+In the game
+= En la partida
+In another game
+= En otra partida
+Can't reach the host
+= No se llega al anfitrion
+The game is full
+= La partida esta llena
+Older Halo game
+= Juego de Halo mas viejo
+A local game
+= Una partida local
+Not let in
+= No lo dejaron entrar
+In the menus
+= En los menus
+Internet play is off. Turn it on in Settings, Online.
+= El juego por Internet esta apagado. Activalo en Ajustes, En linea.
+Make a party, then send your friends its link.
+= Crea un grupo y envia su enlace a tus amigos.
+Joining the party...
+= Entrando al grupo...
+You lead. Host or join a game, and your party comes too.
+= Tu eres el lider. Crea una partida o entra a una, y tu grupo va contigo.
+You lead. Send your friends the party's link.
+= Tu eres el lider. Envia a tus amigos el enlace del grupo.
+Following your leader: finding the host...
+= Siguiendo a tu lider: buscando al anfitrion...
+Following your leader: joining the game...
+= Siguiendo a tu lider: entrando a la partida...
+Couldn't join your leader's game: %s.
+= No se pudo entrar a la partida de tu lider: %s.
+Your leader is in a game.
+= Tu lider esta en una partida.
+Your leader is in a local network game, which the party can't follow.
+= Tu lider esta en una partida de red local, y el grupo no puede seguirlo.
+Waiting for your leader to host or join a game.
+= Esperando a que tu lider cree una partida o entre a una.
+%d OF %d
+= %d DE %d
+You're not in a party yet. Make one, or paste a friend's party link.
+= Todavia no estas en un grupo. Crea uno, o pega el enlace del grupo de un amigo.
+ (you)
+=  (tu)
+NO PARTY
+= SIN GRUPO
+JOINING...
+= ENTRANDO...
+JUST YOU
+= SOLO TU
+PARTY OF %d
+= GRUPO DE %d
+Invite copied: paste it in a chat to your friends. Its link opens GOAT H1, or shows how to get it.
+= Invitacion copiada: pegala en un chat para tus amigos. Su enlace abre GOAT H1, o muestra como conseguirlo.
+When your leader hosts or joins a game, the party joins it too. Anyone who can't is told why, and stays.
+= Cuando tu lider crea una partida o entra a una, el grupo tambien entra. A quien no pueda se le dice por que, y se queda.
+Just you
+= Solo tu
+%d players
+= %d jugadores
+INTERNET PLAY IS OFF
+= JUEGO POR INTERNET APAGADO
+Turn it on in Settings,\r\nOnline.
+= Activalo en Ajustes,\r\nEn linea.
+NO PARTY YET
+= SIN GRUPO TODAVIA
+Make one, then send your\r\nfriends its link.
+= Crea uno y envia su\r\nenlace a tus amigos.
+JOINING A PARTY
+= ENTRANDO A UN GRUPO
+YOUR PARTY
+= TU GRUPO
+Just you so far. Send your\r\nfriends the party's link.
+= Por ahora solo tu. Envia\r\na tus amigos el enlace\r\ndel grupo.
+You lead it.
+= Tu eres el lider.
+%s leads it.
+= %s es el lider.
+the game is full
+= la partida esta llena
+a local network game
+= una partida de red local
+in another game
+= en otra partida
+the host turned the join away
+= el anfitrion no lo dejo entrar
+Got a party link? Copy it, then PASTE LINK.
+= Tienes un enlace de grupo? Copialo y elige PEGAR ENLACE.
+
+## port/linux/game/settings_search_menu.inc
+SEARCH
+= BUSCAR
+FIND A SETTING
+= BUSCAR UN AJUSTE
+Type a setting's name, a word of what it does, or a choice.
+= Escribe el nombre de un ajuste, una palabra de lo que hace, o una opcion.
+No settings match \"%s\"
+= Ningun ajuste coincide con \"%s\"
+%ld more match: type more to narrow them.
+= %ld coinciden mas: escribe mas para afinar.
+
+## port/linux/game/stick_test_menu.inc
+NO CONTROLLER
+= SIN CONTROL

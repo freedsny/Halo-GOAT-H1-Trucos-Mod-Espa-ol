@@ -225,10 +225,12 @@ def aplicar(raiz=".", revisar=False):
         if not ruta.exists():
             faltan.append(f"{archivo} (no esta)")
             continue
-        original = ruta.read_text(encoding="utf-8")
-        # (un .inl es C que otro .c incluye: los mismos controles)
-        codigo = ruta.suffix in (".c", ".h", ".inl", ".java")
-        fuente = unir(original) if ruta.suffix in (".c", ".h", ".inl") else original
+        # (surrogateescape: un archivo con un byte suelto que no es UTF-8, como el
+        # 0xB7 de lobby_menu.inc, se lee y se escribe igual, byte por byte)
+        original = ruta.read_text(encoding="utf-8", errors="surrogateescape")
+        # (un .inl o un .inc es C que otro .c incluye: los mismos controles)
+        codigo = ruta.suffix in (".c", ".h", ".inl", ".inc", ".java")
+        fuente = unir(original) if ruta.suffix in (".c", ".h", ".inl", ".inc") else original
         if codigo and esqueleto(fuente) != esqueleto(original):
             errores.append(f"{archivo}: juntar los literales cambio el codigo")
         for viejo, nuevo in crudos:
@@ -273,7 +275,7 @@ def aplicar(raiz=".", revisar=False):
                 fuente = fuente[:inicio] + f'{prefijo}"{espanol}"' + fuente[fin:]
             if esqueleto(fuente) != esqueleto(base):
                 errores.append(f"{archivo}: la traduccion cambio el codigo, no solo los textos")
-        ruta.write_text(fuente, encoding="utf-8", newline="")
+        ruta.write_text(fuente, encoding="utf-8", errors="surrogateescape", newline="")
     if errores:
         print("ERROR: la traduccion del codigo no pasa los controles (no se compila asi):")
         for error in errores:

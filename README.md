@@ -40,7 +40,7 @@ Se está pasando **todo** lo que está en inglés al español, por partes. Los t
 |---|---|---|
 | **1. Menús y ajustes** | Los 2.862 textos de los menús de GOAT H1: campaña, multijugador, sala, amigos, video, audio, controles, red, los mensajes de la partida, las descripciones de cada opción (el recuadro de la derecha), la pausa, los perfiles y las demás pantallas. ON/OFF sale como SI/NO | **Hecho** |
 | **2. Títulos y menú principal** | Los 135 dibujos con letras: las palabras del menú principal (CAMPAÑA, MULTIJUGADOR, AJUSTES, SALIR...), las de la campaña, los títulos de cada pantalla e INFORME DE COMBATE | **Hecho** |
-| **3. Controles táctiles, la app y el código** | Los botones y ventanas de los controles táctiles, el lanzador, las copias de seguridad, el importador de MCC y más de 750 textos que el juego escribe en pantalla: buscador de servidores, conexión, sala, chat, votaciones, controles del anfitrión, Royale, teclas, mods... | **Hecho** |
+| **3. Controles táctiles, la app y el código** | Los botones y ventanas de los controles táctiles, el lanzador, las copias de seguridad, el importador de MCC y unos 1.400 textos que el juego escribe en pantalla: sala, amigos, grupo, cooperativo, buscador de servidores, conexión, chat, votaciones, controles del anfitrión, Royale, teclas, mods... | **Hecho** |
 
 Si una versión nueva de GOAT H1 agrega un texto que no está traducido, la compilación se detiene y dice cuál es, para que nada quede en inglés sin que se note.
 
