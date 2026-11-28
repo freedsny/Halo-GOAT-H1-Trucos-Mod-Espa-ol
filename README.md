@@ -20,15 +20,21 @@ GOAT H1 es otro port de Halo CE para Android, con sus propios controles táctile
   | **HUD: ESTILO** | HUD moderno (viene encendido) |
   | **HUD: RADAR, ESCUDO, VIDA, MUNICION, GRANADAS** | Radar redondo, su tamaño y el barrido, y mover cada parte del HUD |
   | **GUIA** | Flecha guía: apagada, auto, objetivo de la misión, aliado o enemigo cercano |
-  | **AJUSTES** | Idioma del juego, desbloquear niveles, animaciones mejoradas, bots |
+  | **AJUSTES** | **Modo fresco**, idioma del juego, desbloquear niveles, animaciones mejoradas, bots, aviso PRACTICE |
 
 - **La flecha guía** con el modo **AUTO**: va al objetivo de la misión, a los enemigos que faltan (con **QUEDAN N**) o, si tu arma se queda sin balas, a un arma cercana (flecha verde). Avisa **SUBE** o **BAJA** cuando el objetivo está en otro piso, y muestra el **OBJETIVO** de la misión en un recuadro a la izquierda un rato y luego cada tanto.
+- **MODO FRESCO** (TRUCOS > AJUSTES), prendido de fábrica, para que el teléfono no se caliente:
+  - la pantalla a 60 Hz y el juego a sus 30 cuadros originales, con V-Sync y el ahorro de batería de GOAT H1;
+  - la resolución de dibujo al 60% como máximo;
+  - los gráficos clásicos: sin suavizado, texturas nítidas, luz por píxel, luces mejoradas, oclusión ambiental, trazado de rayos ni sombras de contacto.
+
+  En OFF vuelven tus ajustes de VIDEO, que no se borran (la resolución, al volver a abrir el juego).
 - **El editor del HUD con el dedo** dentro de los controles táctiles de GOAT H1, y el botón **Ir** del teletransporte.
 
 Cómo funciona cada truco y cada opción está explicado en el [README principal](https://github.com/freedsny/Halo-CE-Android-Trucos-Mods-OpenCE#readme).
 
 ### Lo que cambia frente a la versión con OpenCE
-- **No tiene la pantalla GRAFICOS** ni las opciones de HDR: GOAT H1 dibuja con Vulkan y trae sus propios ajustes de video.
+- **No tiene la pantalla GRAFICOS** ni las opciones de HDR: GOAT H1 dibuja con Vulkan y trae sus propios ajustes de video. En AJUSTES, el lugar de HDR lo tiene MODO FRESCO.
 - **No tiene ESCOGER ARMAS AL EMPEZAR** (la pantalla ARMAS al empezar una misión) todavía.
 - **No busca actualizaciones** por su cuenta: las versiones nuevas salen de este repositorio (ver [Actualización automática](#actualización-automática)).
 
@@ -38,8 +44,8 @@ Se está pasando **todo** lo que está en inglés al español, por partes. Los t
 
 | Parte | Qué traduce | Estado |
 |---|---|---|
-| **1. Menús y ajustes** | Los 2.862 textos de los menús de GOAT H1: campaña, multijugador, sala, amigos, video, audio, controles, red, los mensajes de la partida, las descripciones de cada opción (el recuadro de la derecha), la pausa, los perfiles y las demás pantallas. ON/OFF sale como SI/NO | **Hecho** |
-| **2. Títulos y menú principal** | Los 135 dibujos con letras: las palabras del menú principal (CAMPAÑA, MULTIJUGADOR, AJUSTES, SALIR...), las de la campaña, los títulos de cada pantalla e INFORME DE COMBATE | **Hecho** |
+| **1. Menús y ajustes** | Los 2.895 textos de los menús de GOAT H1: campaña, multijugador, sala, amigos, video, audio, controles, red, los mensajes de la partida, las descripciones de cada opción (el recuadro de la derecha), la pausa, los perfiles y las demás pantallas. ON/OFF sale como SI/NO | **Hecho** |
+| **2. Títulos y menú principal** | Los 136 dibujos con letras: las palabras del menú principal (CAMPAÑA, MULTIJUGADOR, AJUSTES, SALIR...), las de la campaña, los títulos de cada pantalla e INFORME DE COMBATE | **Hecho** |
 | **3. Controles táctiles, la app y el código** | Los botones y ventanas de los controles táctiles, el lanzador, las copias de seguridad, el importador de MCC y unos 1.400 textos que el juego escribe en pantalla: sala, amigos, grupo, cooperativo, buscador de servidores, conexión, chat, votaciones, controles del anfitrión, Royale, teclas, mods... | **Hecho** |
 
 Si una versión nueva de GOAT H1 agrega un texto que no está traducido, la compilación se detiene y dice cuál es, para que nada quede en inglés sin que se note.

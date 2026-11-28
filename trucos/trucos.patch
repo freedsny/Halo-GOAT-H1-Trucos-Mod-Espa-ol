@@ -10,6 +10,129 @@
 +host_touch_teleport
  host_mcc_memory_reserve
  host_mcc_memory_release
+--- a/port/android/app/src/main/java/com/halo/decomp/HaloActivity.java
++++ b/port/android/app/src/main/java/com/halo/decomp/HaloActivity.java
+@@ -18,9 +18,13 @@
+ import android.view.WindowManager;
+ import android.widget.Toast;
+ 
++import java.io.BufferedReader;
+ import java.io.ByteArrayOutputStream;
++import java.io.File;
++import java.io.FileInputStream;
+ import java.io.IOException;
+ import java.io.InputStream;
++import java.io.InputStreamReader;
+ import java.io.OutputStream;
+ import java.nio.charset.StandardCharsets;
+ import java.util.Arrays;
+@@ -62,7 +66,7 @@
+                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+         }
+         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+-        preferHighestRefreshRate();
++        preferRefreshRate();
+         trackGestureInsets();
+         acquireMulticastLock();
+         // a new version looked for while the game starts
+@@ -178,6 +182,8 @@
+     @Override
+     protected void onResume() {
+         super.onResume();
++        // (MODO FRESCO may have changed in the game's menu)
++        preferRefreshRate();
+         if (touchControls != null && getWindow().getDecorView().hasWindowFocus())
+             touchControls.startDeviceInput();
+     }
+@@ -198,6 +204,8 @@
+                 touchControls.stopDeviceInput();
+         }
+         super.onWindowFocusChanged(hasFocus);
++        if (hasFocus)
++            preferRefreshRate();
+     }
+ 
+     @Override
+@@ -322,22 +330,73 @@
+     /**
+      * The game draws a frame at every display refresh, between its 30 Hz
+      * ticks (port/linux/game/render_interpolation.c); Android otherwise
+-     * often keeps an app at 60 Hz on a faster display.
++     * often keeps an app at 60 Hz on a faster display. With display.cool_mode
++     * (MODO FRESCO, on unless config.toml says false: port_config.c's
++     * config_cool_value) the fastest mode at 60 Hz or less, the slowest if
++     * none is: a 120 Hz screen heats the phone for frames the game, at its
++     * own 30 a second, does not draw.
+      */
+-    private void preferHighestRefreshRate() {
++    private void preferRefreshRate() {
+         Display display = getWindowManager().getDefaultDisplay();
+         Display.Mode current = display.getMode();
+-        Display.Mode best = current;
++        boolean cool = coolMode();
++        Display.Mode best = null;
+ 
+         for (Display.Mode mode : display.getSupportedModes()) {
+-            if (mode.getPhysicalWidth() == current.getPhysicalWidth() &&
+-                mode.getPhysicalHeight() == current.getPhysicalHeight() &&
+-                mode.getRefreshRate() > best.getRefreshRate()) {
++            if (mode.getPhysicalWidth() != current.getPhysicalWidth() ||
++                mode.getPhysicalHeight() != current.getPhysicalHeight()) {
++                continue;
++            }
++            float rate = mode.getRefreshRate();
++
++            if (best == null) {
+                 best = mode;
++            } else if (!cool) {
++                if (rate > best.getRefreshRate())
++                    best = mode;
++            } else {
++                float bestRate = best.getRefreshRate();
++                boolean fits = rate <= 61.0f, bestFits = bestRate <= 61.0f;
++
++                if (fits ? !bestFits || rate > bestRate : !bestFits && rate < bestRate)
++                    best = mode;
+             }
+         }
++        if (best == null)
++            best = current;
+         WindowManager.LayoutParams attributes = getWindow().getAttributes();
++        if (attributes.preferredDisplayModeId == best.getModeId())
++            return;
+         attributes.preferredDisplayModeId = best.getModeId();
+         getWindow().setAttributes(attributes);
+     }
++
++    /** display.cool_mode in config.toml's [display]: on unless it is false */
++    private boolean coolMode() {
++        File config = Updater.configFile(this);
++
++        if (config == null)
++            return true;
++        try (BufferedReader reader = new BufferedReader(
++                new InputStreamReader(new FileInputStream(config), StandardCharsets.UTF_8))) {
++            String section = "";
++            String line;
++
++            while ((line = reader.readLine()) != null) {
++                String trimmed = line.trim();
++
++                if (trimmed.startsWith("[") && trimmed.contains("]")) {
++                    section = trimmed.substring(1, trimmed.indexOf(']')).trim();
++                } else if (section.equals("display") && trimmed.startsWith("cool_mode")) {
++                    String rest = trimmed.substring("cool_mode".length()).trim();
++
++                    if (rest.startsWith("="))
++                        return !rest.substring(1).trim().startsWith("false");
++                }
++            }
++        } catch (IOException | RuntimeException e) {
++            // no file yet: the setting at its default
++        }
++        return true;
++    }
+ }
 --- a/port/android/app/src/main/java/com/halo/decomp/TouchControls.java
 +++ b/port/android/app/src/main/java/com/halo/decomp/TouchControls.java
 @@ -71,6 +71,19 @@
@@ -410,6 +533,53 @@
  
  /* ---------- HTTPS (host_https.c): the server browser's master servers, a
  dedicated server's publishing to them */
+--- a/port/android/host/host_main.c
++++ b/port/android/host/host_main.c
+@@ -235,6 +235,33 @@
+ steady at 120 Hz. Read from
+ config.toml here, before the guest starts, as the window's size and the
+ display's density it is given depend on it. */
++/* display.cool_mode's (MODO FRESCO) most render scale: a 1264-pixel screen
++draws about 760 of them, as a 720p game */
++#define RENDER_SCALE_COOL 0.6
++
++/* whether display.cool_mode is on (HALO_COOL_MODE, else config.toml's):
++unless it is false */
++static int render_scale_cool(const char *config)
++{
++	const char *value = getenv("HALO_COOL_MODE");
++	int cool = 1;
++
++	if (value && *value)
++		return strcmp(value, "false") != 0 && strcmp(value, "0") != 0;
++	{
++		toml_result_t result = toml_parse_file_ex(config);
++		toml_datum_t setting;
++
++		if (!result.ok)
++			return 1;
++		setting = toml_seek(result.toptab, "display.cool_mode");
++		if (setting.type == TOML_BOOLEAN)
++			cool = setting.u.boolean;
++		toml_free(result);
++	}
++	return cool;
++}
++
+ static float render_scale_choose(const char *config, int shorter)
+ {
+ 	const char *value = getenv("HALO_RENDER_SCALE");
+@@ -261,6 +288,10 @@
+ 		scale = shorter * 0.8 > 1080.0 ? 1080.0 / shorter : 0.8;
+ 	if (!(scale >= 0.25 && scale <= 1.0))
+ 		scale = 1.0;
++	/* (display.cool_mode, MODO FRESCO: on unless it is false, as
++	port_config.c's config_cool_value reads the rest) */
++	if (scale > RENDER_SCALE_COOL && render_scale_cool(config))
++		scale = RENDER_SCALE_COOL;
+ 	return (float)scale;
+ }
+ 
 --- a/port/android/host/host_touch.c
 +++ b/port/android/host/host_touch.c
 @@ -8,7 +8,8 @@
@@ -562,7 +732,7 @@
  #endif
 --- a/port/linux/game/menu_functions.c
 +++ b/port/linux/game/menu_functions.c
-@@ -274,6 +274,7 @@
+@@ -278,6 +278,7 @@
  /* ---------- private code */
  
  static boolean campaign_profile(short controller, struct player_profile *profile);
@@ -570,7 +740,7 @@
  /* (a text field: Settings' sliders' numbers, below) */
  static boolean text_field_editing(struct widget_instance *row);
  static void text_field_end(boolean keep);
-@@ -2010,6 +2011,61 @@
+@@ -2097,6 +2098,61 @@
  	return TRUE;
  }
  
@@ -632,7 +802,7 @@
  /* the difficulty menu: "difficulty item select" starts the game at the
  item's; "set difficulty" (its OK button) at the one its description shows */
  static boolean difficulty_start(short difficulty, short controller)
-@@ -2031,6 +2087,24 @@
+@@ -2118,6 +2174,24 @@
  	return TRUE;
  }
  
@@ -657,7 +827,7 @@
  static short difficulty_shown(struct widget_instance *widget)
  {
  	for (; widget; widget = widget->parent)
-@@ -4433,7 +4507,8 @@
+@@ -4557,7 +4631,8 @@
  tabs' and the buttons' own words */
  /* the words a help says the host decides a setting by, online (taken out
  of the words: the panel's facts say it) */
@@ -667,7 +837,7 @@
  
  /* words without what a help says of the host's choice, and whether it did */
  static boolean settings_host_choice_cut(wchar_t *words)
-@@ -4508,8 +4583,8 @@
+@@ -4632,8 +4707,8 @@
  	if (own != first)
  		return;
  	if (!own)
@@ -678,7 +848,7 @@
  }
  
  /* the facts of a row of a setting for the panel: the value its default
-@@ -4543,9 +4618,9 @@
+@@ -4667,9 +4742,9 @@
  		shown[length] = 0;
  	}
  	if (shown[0])
@@ -690,7 +860,7 @@
  	settings_profile_fact(name, facts, FALSE);
  }
  
-@@ -14317,9 +14392,9 @@
+@@ -14470,9 +14545,9 @@
  		settings_wide_copy(name, profile->player_name, MAXIMUM_PLAYER_PROFILE_NAME_LENGTH + 1);
  		name[MAXIMUM_PLAYER_PROFILE_NAME_LENGTH] = 0;
  		if (!main_menu_is_active() && players_port_local_player_count() > 1)
@@ -702,7 +872,7 @@
  		for (index = 0; prefix[index] && length < ROW_TEXT_LENGTH - 1; index++)
  			text[length++] = (wchar_t)(unsigned char)prefix[index];
  		for (index = 0; name[index] && length < ROW_TEXT_LENGTH - 1; index++)
-@@ -17248,6 +17323,13 @@
+@@ -17403,6 +17478,13 @@
  		else if (!strcmp(name, "set difficulty"))
  		{
  			main_set_difficulty(PIN(difficulty_shown(widget), 0, 3));
@@ -718,7 +888,7 @@
  		{
 --- a/port/linux/game/menu_tags.c
 +++ b/port/linux/game/menu_tags.c
-@@ -652,6 +652,8 @@
+@@ -655,6 +655,8 @@
  	/* (co-op's screens, the new engine's: HOST's choosing begun and over,
  	the co-op list's screen made and let go of: coop_menu.inc) */
  	"port coop host begin", "port coop host end", "port coop join init", "port coop join dispose",
@@ -765,7 +935,7 @@
  	if (font_index == NONE)
 --- a/port/linux/game/render_interpolation.c
 +++ b/port/linux/game/render_interpolation.c
-@@ -2984,6 +2984,10 @@
+@@ -2991,6 +2991,10 @@
  /* ---------- camera */
  
  static struct observer_result direct_cameras[MAXIMUM_LOCAL_PLAYERS];
@@ -776,7 +946,7 @@
  /* each local player's view drawn last from the newest step
  (render_interpolation_view_newest) */
  static boolean newest_views[MAXIMUM_LOCAL_PLAYERS];
-@@ -3138,6 +3142,13 @@
+@@ -3145,6 +3149,13 @@
  	real_euler_angles2d angles;
  	real yaw, pitch;
  
@@ -6465,7 +6635,27 @@
 +}
 --- a/port/linux/src/port_config.c
 +++ b/port/linux/src/port_config.c
-@@ -1864,6 +1864,237 @@
+@@ -264,6 +264,19 @@
+ 	{ "display.window_scale", _config_integer, "2", "HALO_WINDOW_SCALE", _environment_value, _platform_desktop,
+ 		"Where display.window_size is empty: the window's size as a multiple of\n"
+ 		"640x480." },
++#ifdef HALO_ANDROID
++	/* (MODO FRESCO, TRUCOS > AJUSTES: config_cool_value; the screen's rate,
++	HaloActivity.preferRefreshRate; the render scale, host_main.c's
++	render_scale_choose) */
++	{ "display.cool_mode", _config_boolean, "true", "HALO_COOL_MODE", _environment_value, _platform_android,
++		"Keep the phone cool (on by default): the screen at 60 Hz, battery saver\n"
++		"on and the game at its own 30 frames a second, with vsync, at a render\n"
++		"scale of 0.6 at most, drawn as \"classic\" draws it (no anti-aliasing,\n"
++		"texture filtering, per-pixel or enhanced lights, ambient occlusion, ray\n"
++		"tracing or contact shadows), whatever those settings say (they keep\n"
++		"their values, for when this is false). Changes at once; the render\n"
++		"scale and the screen's rate when the game is next opened." },
++#endif
+ 	{ "display.vsync", _config_boolean, VSYNC_DEFAULT, "HALO_NO_VSYNC", _environment_set_is_false, _platform_all,
+ 		"Wait for the display between frames; false draws as fast as possible\n"
+ 		"(up to display.max_fps). Commented out under gamescope (the Steam Deck's\n"
+@@ -1922,6 +1935,237 @@
  		"profile starts at The Pillar of Autumn and opens each level as the one\n"
  		"before it is finished, as on the Xbox. Profiles already made keep their\n"
  		"progress; the console's profile_reset_campaign starts one over." },
@@ -6703,6 +6893,132 @@
  
  	{ "game.downloaded_maps", _config_string, "\"\"", "HALO_DOWNLOADED_MAPS", _environment_value, _platform_all,
  		"Maps played as downloaded ones, besides those map sharing downloaded:\n"
+@@ -6081,7 +6325,7 @@
+ /* a setting's value as the game reads it: the menus' pictures' view's
+ while they are rendered (config_picture_viewing), else battery saver's
+ where it chooses it (config_battery_saving) */
+-static const struct config_value *config_read(const char *name, enum config_type type)
++static const struct config_value *config_read_layers(const char *name, enum config_type type)
+ {
+ 	const struct config_value *value = config_value(name, type);
+ 	long setting, entry;
+@@ -6107,6 +6351,116 @@
+ 		&config_ray_tracing_off[entry] : value;
+ }
+ 
++#ifdef HALO_ANDROID
++/* display.cool_mode, MODO FRESCO: while it is on, the settings that heat a
++phone are read as battery saver and "classic" draw, whatever they are set
++to. Their own values stay in config.toml and in Settings (config_text, from
++config_value), for when it is off. The Android app holds the screen to 60 Hz
++for it (HaloActivity.preferRefreshRate), and the host its render scale to
++0.6 (host_main.c's render_scale_choose) */
++static const struct config_value *config_cool_value(const char *name, enum config_type type,
++	const struct config_value *value)
++{
++	static const struct config_value off = { 0, 0, 0.0, (char *)"off" };
++	static const struct config_value on = { 1, 0, 0.0, (char *)"on" };
++	static const struct config_value classic = { 0, 0, 0.0, (char *)"classic" };
++	static const struct config_value automatic = { 0, 0, 0.0, (char *)"auto" };
++	static const struct config_value glow = { 0, 0, 0.0, (char *)"default" };
++	/* (each forced false: the 30 frames a second of the game's own ticks,
++	and what "classic" and ray tracing's off leave out) */
++	static const char *const forced_off[] =
++	{
++		"display.interpolation", "display.per_pixel_lighting", "display.soft_particles", "display.alpha_coverage",
++		"display.smooth_lightmaps", "display.ray_traced_lighting", "display.rt_reflections", "display.rt_bounce",
++		"display.contact_shadows", "display.dynamic_light_bounce", "display.shield_glow",
++	};
++	/* (each string forced to this unless it is already so) */
++	static const struct
++	{
++		const char *name;
++		const struct config_value *value;
++	} forced[] =
++	{
++		{ "display.battery_saver", &on },
++		{ "display.anti_aliasing", &off },
++		{ "display.dynamic_lights", &classic },
++		{ "display.ambient_occlusion", &off },
++		{ "display.ray_tracing", &off },
++		{ "display.shadows", &classic },
++		{ "display.hdr", &off },
++		{ "display.shield_glow_intensity", &glow },
++	};
++	/* (each no more than this) */
++	static const struct
++	{
++		const char *name;
++		struct config_value most;
++	} limits[] =
++	{
++		{ "display.shadow_resolution", { 0, 128, 0.0, (char *)"" } },
++		{ "display.anisotropic_filtering", { 0, 0, 0.0, (char *)"" } },
++	};
++	long cool;
++	size_t each;
++
++	if (strncmp(name, "display.", 8) || !strcmp(name, "display.cool_mode"))
++		return value;
++	cool = config_setting_index("display.cool_mode");
++	if (cool < 0 || !config_values[cool].boolean)
++		return value;
++	switch (type)
++	{
++	case _config_boolean:
++		if (!strcmp(name, "display.vsync"))
++			return &on;
++		for (each = 0; each < sizeof(forced_off) / sizeof(forced_off[0]); each++)
++		{
++			if (!strcmp(name, forced_off[each]))
++				return &off;
++		}
++		break;
++	case _config_integer:
++		for (each = 0; each < sizeof(limits) / sizeof(limits[0]); each++)
++		{
++			if (!strcmp(name, limits[each].name))
++			{
++				if (value->integer < 0 || value->integer > limits[each].most.integer)
++					return &limits[each].most;
++				break;
++			}
++		}
++		break;
++	case _config_string:
++		for (each = 0; each < sizeof(forced) / sizeof(forced[0]); each++)
++		{
++			if (!strcmp(name, forced[each].name))
++				return value->string && !strcmp(value->string, forced[each].value->string) ? value :
++					forced[each].value;
++		}
++		/* (the levels of detail as the Xbox chose them: "auto" is "stock" on
++		a display) */
++		if (!strcmp(name, "display.model_detail"))
++			return value->string && (!strcmp(value->string, "stock") || !strcmp(value->string, "auto")) ? value :
++				&automatic;
++		break;
++	default:
++		break;
++	}
++	return value;
++}
++#endif
++
++/* a setting's value as the game reads it (config_read_layers), within
++MODO FRESCO's (config_cool_value) on a phone */
++static const struct config_value *config_read(const char *name, enum config_type type)
++{
++#ifdef HALO_ANDROID
++	return config_cool_value(name, type, config_read_layers(name, type));
++#else
++	return config_read_layers(name, type);
++#endif
++}
++
+ /* ---------- writing a setting */
+ 
+ /* the line's key, if it is "key = ..." (after spaces), or (commented) a
 --- /dev/null
 +++ b/port/linux/src/port_tag_packs.c
 @@ -0,0 +1,461 @@
@@ -8237,7 +8553,7 @@
  }
 --- a/source/game/game.c
 +++ b/source/game/game.c
-@@ -915,6 +915,25 @@
+@@ -925,6 +925,25 @@
  	return globals->map_load_in_progress;
  }
  
@@ -8450,7 +8766,7 @@
 +};
 --- a/source/hs/hs_runtime.c
 +++ b/source/hs/hs_runtime.c
-@@ -3589,3 +3589,819 @@
+@@ -3750,3 +3750,819 @@
  
  	return FALSE;
  }
@@ -9272,7 +9588,7 @@
 +}
 --- a/source/interface/hud.c
 +++ b/source/interface/hud.c
-@@ -1713,6 +1713,7 @@
+@@ -1732,6 +1732,7 @@
  		(short)director_get_perspective(render.local_player_index)); /* port: royale_cinema.c */
  
  	rasterizer_hud_begin();
@@ -9280,7 +9596,7 @@
  	if (player_index != NONE)
  	{
  		struct player_datum *player = player_get(player_index);
-@@ -1837,6 +1838,7 @@
+@@ -1853,6 +1854,7 @@
  		mcc_hud_view_end(); /* port: no frame choice leaks to another view */
  	}
  
@@ -12789,7 +13105,7 @@
  }
 --- a/source/main/main.c
 +++ b/source/main/main.c
-@@ -4469,6 +4469,13 @@
+@@ -4490,6 +4490,13 @@
  			map_share_update();
  			/* port: network games' text chat (port/linux/game/network_chat.c) */
  			network_chat_update();
@@ -12805,7 +13121,7 @@
  			/* port: the HUD's Spartan link (port/linux/game/spartan_link.c) */
 --- a/source/objects/object_lights.c
 +++ b/source/objects/object_lights.c
-@@ -3438,3 +3438,121 @@
+@@ -3504,3 +3504,121 @@
  
  	return;
  }
@@ -12929,7 +13245,7 @@
 +}
 --- a/source/saved games/game_state.c	
 +++ b/source/saved games/game_state.c	
-@@ -164,6 +164,18 @@
+@@ -165,6 +165,18 @@
  
  void dummy(
  	void);
@@ -12948,7 +13264,7 @@
  static boolean game_state_header_valid(
  	struct game_state_header *header,
  	boolean halt_on_error);
-@@ -381,7 +393,7 @@
+@@ -382,7 +394,7 @@
  
  	game_state_globals.header->player_count = player_spawn_count;
  	game_state_globals.header->difficulty = game_difficulty_level_get();
@@ -12957,7 +13273,7 @@
  	game_state_globals.header->allocation_size_checksum = game_state_globals.allocation_size_checksum;
  
  	return;
-@@ -641,7 +653,7 @@
+@@ -649,7 +661,7 @@
  				csprintf(temporary, "expected #%d players but got #%d", player_spawn_count, header->player_count));
  		}
  	}
@@ -12966,7 +13282,7 @@
  	{
  		if (halt_on_error)
  		{
-@@ -663,7 +675,7 @@
+@@ -671,7 +683,7 @@
  			header->map_name, tag_get_name(global_scenario_index),
  			(unsigned long)header->allocation_size_checksum, (unsigned long)game_state_globals.allocation_size_checksum,
  			header->player_count, player_spawn_count,
@@ -12977,7 +13293,7 @@
  	return valid;
 --- a/tools/port_settings.py
 +++ b/tools/port_settings.py
-@@ -2255,6 +2255,146 @@
+@@ -2298,6 +2298,149 @@
          ],
      },
  }
@@ -13085,7 +13401,10 @@
 +        "screen": 'cheats_ajustes_screen', "title": 'AJUSTES',
 +        "rows": [
 +            ('IDIOMA DEL JUEGO', 'game.language', [('INGLES', ''), ('ESPANOL', 'es'), ('FRANCES', 'fr'), ('ALEMAN', 'de'), ('ITALIANO', 'it'), ('JAPONES', 'ja')], 'Idioma de los textos del juego. Cambia al reiniciar. Depende de tu copia: una europea trae es e it.', None),
-+            ('HDR (MAS BRILLO)', 'display.hdr', [('ON', 'true'), ('OFF', 'false')], 'Necesario para la exposicion. Si el juego se ve oscuro, activalo. Puede bajar la fluidez.', None),
++            # (port_config.c's config_cool_value, host_main.c's render_scale_choose and
++            # HaloActivity.preferRefreshRate. In the place of HDR's row, which wrote
++            # "true" to a setting of "auto", "on" or "off" that Vulkan does not draw)
++            ('MODO FRESCO', 'display.cool_mode', [('ON', 'true'), ('OFF', 'false')], 'Para que el telefono no se caliente: pantalla a 60 Hz, 30 cuadros, ahorro de bateria, menos resolucion y graficos clasicos. OFF: tus ajustes de VIDEO (la resolucion cambia al volver a abrir el juego).', 'android'),
 +            ('DESBLOQUEAR NIVELES', 'game.unlock_all_levels', [('ON', 'true'), ('OFF', 'false')], 'Solo para perfiles nuevos: empiezan con todos los niveles abiertos. Los perfiles viejos no cambian.', None),
 +            ('ANIMACIONES MEJORADAS', 'game.enhanced_animations', [('ON', 'true'), ('OFF', 'false')], 'Las piernas siguen moviendose al lanzar granadas y los pasajeros sueltan el agarre al recargar.', None),
 +            ('AVISO PRACTICE', 'hud.practice_mark', [('ON', 'true'), ('OFF', 'false')], 'El aviso PRACTICE arriba de la pantalla cuando hay un truco encendido. NO (como viene): escondido.', None),
@@ -13115,7 +13434,7 @@
 +        ('HUD: MUNICION ›', None, _page_screen('network_setup/cheats_hud_ammo', 'cheats_hud_ammo_screen'), 'Mueve la municion del arma a otro lugar de la pantalla.', None),
 +        ('HUD: GRANADAS ›', None, _page_screen('network_setup/cheats_hud_grenades', 'cheats_hud_grenades_screen'), 'Mueve las granadas a otro lugar de la pantalla.', None),
 +        ('GUIA ›', None, _page_screen('network_setup/cheats_guia', 'cheats_guia_screen'), 'Una flecha con los metros que te indica el camino: el objetivo de la mision, un aliado o un enemigo.', None),
-+        ('AJUSTES ›', None, _page_screen('network_setup/cheats_ajustes', 'cheats_ajustes_screen'), 'Brillo (HDR), bots, desbloquear niveles, animaciones mejoradas y el aviso PRACTICE.', None),
++        ('AJUSTES ›', None, _page_screen('network_setup/cheats_ajustes', 'cheats_ajustes_screen'), 'Modo fresco (que no se caliente), bots, desbloquear niveles, animaciones mejoradas y el aviso PRACTICE.', None),
 +    ],
 +}
 +PAGES.update(TRUCOS_PAGES)
@@ -13124,7 +13443,7 @@
  SETTINGS_TAB_PAGES = [folder for folder, page in PAGES.items() if "tab" in page]
  
  
-@@ -2370,7 +2510,8 @@
+@@ -2414,7 +2557,8 @@
      "bug": ["report"], "crash": ["report"],
      "intro": ["movies"],
      "lag": ["low_latency"],

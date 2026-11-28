@@ -27,6 +27,7 @@
 - Todavía no tiene ARMAS AL EMPEZAR.
 - Los ajustes van por pestañas (`PAGES` de `tools/port_settings.py`; filas `(texto, clave, valores, ayuda, plataformas)`); TRUCOS es `PAGES["network_setup/cheats"]`, antes de `SETTINGS_TAB_PAGES`.
 - Los imports táctiles van en `port/android/android_imports.list`; el bit de escena del teletransporte es `1<<20`.
+- MODO FRESCO (`display.cool_mode`, TRUCOS > AJUSTES, en el lugar de la fila de HDR, que no servía en Vulkan): `config_cool_value` en `port_config.c` (sobre `config_read`; `config_text` y los menús siguen mostrando los valores de cada quien), `render_scale_choose` en `port/android/host/host_main.c` (resolución al 0.6) y `preferRefreshRate` en `HaloActivity.java` (60 Hz).
 
 ## El español, por partes
 
