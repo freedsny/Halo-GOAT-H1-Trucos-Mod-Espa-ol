@@ -1,0 +1,2389 @@
+# Los textos que el codigo de GOAT H1 escribe en pantalla, y los de su app de
+# Android, al espanol (trucos/codigo_es.py).
+#
+# Formato: "## archivo" dice en que archivo; luego cada texto en ingles en una
+# linea, tal como esta entre comillas en el codigo (con sus \n), y en la linea
+# siguiente "= " y su traduccion. Se cambia cada "texto" (entre comillas) del
+# archivo. "= " sin nada deja el texto vacio (para las partes de una frase que
+# el codigo escribe en varias comillas seguidas: la frase entera va en la
+# primera). Con "~ " y "~= " se cambia un pedazo de codigo tal cual. Un ¶
+# al final marca donde termina un texto que acaba en espacio. Un comentario es
+# "#" o "# ..." (un texto que empieza por #, como "#%d", es un texto).
+# El juego (C) va sin tildes ni enies: su fuente no las tiene. La app de
+# Android (Java, res/*.xml) si las lleva: usa las fuentes del sistema.
+
+# ---------------------------------------------------------------- app de Android
+
+## port/android/app/src/main/res/values/strings.xml
+~ <string name="shortcut_backup_short">Back up saves</string>
+~= <string name="shortcut_backup_short">Copia de partidas</string>
+~ <string name="shortcut_backup_long">Back up saves and settings</string>
+~= <string name="shortcut_backup_long">Copia de partidas y ajustes</string>
+~ <string name="mcc_import_label">Import MCC maps</string>
+~= <string name="mcc_import_label">Importar mapas de MCC</string>
+
+## port/android/app/src/main/java/com/halo/decomp/TouchControls.java
+# (los botones del control, como se nombran en las listas)
+White
+= Blanco
+Black
+= Negro
+Start
+= Start
+Back
+= Atrás
+Up
+= Arriba
+Down
+= Abajo
+Left
+= Izquierda
+Right
+= Derecha
+Move
+= Mover
+# (lo que hace cada boton, en las listas)
+Jump
+= Saltar
+Gren. type
+= Tipo de granada
+Reload
+= Recargar
+Weapon
+= Cambiar arma
+Melee
+= Golpe
+Light
+= Linterna
+Grenade
+= Granada
+Fire
+= Disparar
+Pause
+= Pausa
+Crouch
+= Agacharse
+Zoom
+= Zoom
+# (lo que dice debajo de cada boton: la fuente de los botones, sin tildes)
+JUMP
+= SALTAR
+GREN TYPE
+= TIPO GRAN
+RELOAD
+= RECARGAR
+SWAP
+= CAMBIAR
+MELEE
+= GOLPE
+LIGHT
+= LUZ
+GRENADE
+= GRANADA
+FIRE
+= DISPARAR
+PAUSE
+= PAUSA
+BACK
+= ATRAS
+CROUCH
+= AGACHAR
+ZOOM
+= ZOOM
+Halo touch controller
+= Control táctil de Halo
+The saved touch layout could not be read. Using the default one.
+= No se pudo leer la distribución táctil guardada. Se usa la de fábrica.
+Move stick
+= Stick de movimiento
+The touch layout could not be saved. Try again.
+= No se pudo guardar la distribución táctil. Inténtalo otra vez.
+Could not save the imported layout
+= No se pudo guardar la distribución importada
+General
+= General
+Edit buttons layout
+= Mover los botones
+Look sensitivity
+= Sensibilidad de la vista
+Options
+= Opciones
+Close
+= Cerrar
+Vibration
+= Vibración
+Vibration (not on this phone)
+= Vibración (este teléfono no tiene)
+Gyroscope aiming (experimental)
+= Apuntar con el giroscopio (experimental)
+Gyroscope aiming (not on this phone)
+= Apuntar con el giroscopio (este teléfono no tiene)
+Floating move stick: it goes where your thumb lands in the lower left
+= Stick de movimiento flotante: aparece donde pongas el pulgar, abajo a la izquierda
+Opacity: %d%%
+= Opacidad: %d%%
+Done
+= Listo
+Hide or add buttons
+= Ocultar o agregar botones
+Edit buttons size
+= Tamaño de los botones
+ (copy)
+=  (copia)
+ (hidden)
+=  (oculto)
+Hide
+= Ocultar
+Show
+= Mostrar
+Duplicate
+= Duplicar
+At most ¶
+= Máximo ¶
+ controls. Reset removes the copies.
+=  controles. Restablecer quita las copias.
+Reset
+= Restablecer
+Add button
+= Agregar botón
+Reset the buttons?
+= ¿Restablecer los botones?
+This puts every button back in its place and size, shows them all and removes the copies.
+= Esto devuelve cada botón a su lugar y tamaño, los muestra todos y quita las copias.
+Cancel
+= Cancelar
+The move stick already shows.
+= El stick de movimiento ya está.
+ controls.
+=  controles.
+Look sensitivity: %.2fx
+= Sensibilidad de la vista: %.2fx
+Save
+= Guardar
+Export
+= Exportar
+Import
+= Importar
+Drag the controls, then push Save
+= Arrastra los controles y luego toca Guardar
+
+## port/android/app/src/main/java/com/halo/decomp/TouchContext.java
+EXIT
+= SALIR
+
+## port/android/app/src/main/java/com/halo/decomp/TouchLayout.java
+Invalid display dimensions
+= Las medidas de la pantalla no son válidas
+Button size must be between 50% and 200%
+= El tamaño de los botones debe estar entre 50% y 200%
+Opacity must be between 20% and 100%
+= La opacidad debe estar entre 20% y 100%
+Invalid sensitivity
+= La sensibilidad no es válida
+Invalid layout file
+= El archivo de distribución no es válido
+Invalid layout settings
+= Los ajustes de la distribución no son válidos
+Invalid orientation
+= La orientación no es válida
+Invalid opacity
+= La opacidad no es válida
+Incomplete layout file
+= El archivo de distribución está incompleto
+Unsupported layout file
+= Este archivo de distribución no se puede usar
+Invalid control in layout file
+= Un control del archivo de distribución no es válido
+Invalid ¶
+= Opción no válida: ¶
+ option
+=
+
+## port/android/app/src/main/java/com/halo/decomp/HaloActivity.java
+Choose the folder and the name of the touch layout file.
+= Elige la carpeta y el nombre del archivo de distribución táctil.
+Choose a touch layout file. It replaces your buttons, the look sensitivity and the General settings.
+= Elige un archivo de distribución táctil. Reemplaza tus botones, la sensibilidad de la vista y los ajustes de General.
+Export the layout
+= Exportar la distribución
+Import a layout
+= Importar una distribución
+Cancel
+= Cancelar
+Choose the place
+= Elegir el lugar
+Choose the file
+= Elegir el archivo
+This device has no file picker.
+= Este aparato no tiene selector de archivos.
+the layout to export is gone
+= la distribución a exportar ya no está
+the file cannot be opened
+= no se puede abrir el archivo
+the file is too large
+= el archivo es demasiado grande
+The layout is exported.
+= Distribución exportada.
+The layout is imported and saved.
+= Distribución importada y guardada.
+Touch layout file
+= Archivo de distribución táctil
+The operation did not complete: ¶
+= No se pudo terminar: ¶
+
+## port/android/app/src/main/java/com/halo/decomp/LauncherActivity.java
+GOAT H1 needs Halo's game data
+= GOAT H1 necesita los datos del juego de Halo
+Choose an Xbox disc image of Halo: Combat Evolved (an .iso or .xiso file, any ¶
+= Elige una imagen del disco de Xbox de Halo: Combat Evolved (un archivo .iso o .xiso, de cualquier ¶
+version) on this device. Its maps folder is copied into the app's storage (about 1.8 GB), ¶
+= versión) en este aparato. Su carpeta de mapas se copia al almacenamiento de la app (unos 1,8 GB), ¶
+and you can delete the image afterwards.\n\n
+= y después puedes borrar la imagen.\n\n
+You can also copy a maps folder from a computer:\n
+= También puedes copiar una carpeta de mapas desde un computador:\n
+adb push <folder with maps>/. ¶
+= adb push <carpeta con los mapas>/. ¶
+Import MCC maps
+= Importar mapas de MCC
+Choose disc image
+= Elegir la imagen del disco
+Restore saves and settings
+= Recuperar partidas y ajustes
+Reading the disc image...
+= Leyendo la imagen del disco...
+the file could not be opened
+= no se pudo abrir el archivo
+Extracting ¶
+= Extrayendo ¶
+ of ¶
+=  de ¶
+ MB)
+=  MB)
+The extraction finished but maps/ui.map is missing.
+= La extracción terminó, pero falta maps/ui.map.
+Extracting failed: ¶
+= La extracción falló: ¶
+
+## port/android/app/src/main/java/com/halo/decomp/Updater.java
+GOAT H1: new version
+= GOAT H1: versión nueva
+A new version of GOAT H1 was detected (build ¶
+= Hay una versión nueva de GOAT H1 (build ¶
+; this is build ¶
+= ; esta es la build ¶
+).\n\nDo you want to update? The game will close and start ¶
+= ).\n\n¿Quieres actualizar? El juego se cerrará y abrirá ¶
+the new version.
+= la versión nueva.
+Yes
+= Sí
+No
+= No
+Do not ask again
+= No volver a preguntar
+Stop asking about new versions?\n\nTo ask again, set auto = true in the [update] section ¶
+= ¿Dejar de preguntar por versiones nuevas?\n\nPara que vuelva a preguntar, pon auto = true en la sección [update] ¶
+of config.toml.
+= de config.toml.
+Downloading build ¶
+= Descargando la build ¶
+ of ¶
+=  de ¶
+ MB)
+=  MB)
+the download could not be kept
+= no se pudo guardar la descarga
+The update failed:\n\n
+= La actualización falló:\n\n
+the server answered ¶
+= el servidor respondió ¶
+the download is larger than expected
+= la descarga es más grande de lo esperado
+the download broke off
+= la descarga se cortó
+
+## port/android/app/src/main/java/com/halo/decomp/VulkanSupport.java
+GOAT H1 cannot run on this device
+= GOAT H1 no puede funcionar en este aparato
+The game draws with Vulkan 1.3, which this device's graphics driver does not have.\n\n
+= El juego dibuja con Vulkan 1.3, y el controlador gráfico de este aparato no lo tiene.\n\n
+Most phones from about 2021 on have it, once their system updates are installed. If an ¶
+= La mayoría de los teléfonos desde 2021 más o menos lo tienen, con las actualizaciones del sistema instaladas. Si hay una ¶
+update for this device is offered, install it and try again.
+= actualización para este aparato, instálala y vuelve a intentarlo.
+
+## port/android/app/src/main/java/com/halo/decomp/XisoExtractor.java
+This is not an Xbox disc image.
+= Esto no es una imagen de un disco de Xbox.
+The disc image's file system is damaged.
+= El sistema de archivos de la imagen del disco está dañado.
+The disc image has no maps folder: it is not a Halo disc.
+= La imagen del disco no tiene carpeta de mapas: no es un disco de Halo.
+The disc image's maps folder is damaged.
+= La carpeta de mapas de la imagen del disco está dañada.
+The disc image's maps folder has no ui.map: it is not a Halo disc.
+= La carpeta de mapas de la imagen del disco no tiene ui.map: no es un disco de Halo.
+Could not create ¶
+= No se pudo crear ¶
+Could not move ¶
+= No se pudo mover ¶
+ into ¶
+=  a ¶
+ bytes) is past the disc image's end or too large: not copied
+=  bytes) pasa del final de la imagen del disco o es demasiado grande: no se copió
+Could not read the disc image (is it complete?).
+= No se pudo leer la imagen del disco (¿está completa?).
+Could not read ¶
+= No se pudo leer ¶
+ from the disc image (is it complete?).
+=  de la imagen del disco (¿está completa?).
+Could not write ¶
+= No se pudo escribir ¶
+ (is the storage full?).
+=  (¿está lleno el almacenamiento?).
+
+## port/android/app/src/main/java/com/halo/decomp/MccImportActivity.java
+Import MCC maps
+= Importar mapas de MCC
+Copy your complete Halo 1 Workshop package to this device, then choose its folder or ZIP. ¶
+= Copia tu paquete completo de Halo 1 del Workshop a este aparato y luego elige su carpeta o su ZIP. ¶
+Keep ModInfo.json, CampaignInfo.json and mission metadata. Steam is not needed.\n\n
+= Deja ModInfo.json, CampaignInfo.json y los datos de las misiones. No hace falta Steam.\n\n
+For shared resources, choose a folder containing the singleplayer bitmaps.map, or the multiplayer ¶
+= Para los recursos compartidos, elige una carpeta con el bitmaps.map de un jugador, o el bitmaps.map ¶
+bitmaps.map and sounds.map from your MCC installation. Quit the game before importing.
+= y el sounds.map de multijugador de tu MCC instalado. Cierra el juego antes de importar.
+Workshop package
+= Paquete del Workshop
+Singleplayer shared resources
+= Recursos compartidos de un jugador
+Multiplayer shared resources
+= Recursos compartidos de multijugador
+Optional package folder name (default: Workshop ID)
+= Nombre de la carpeta del paquete, opcional (si no: el ID del Workshop)
+Choose folder
+= Elegir carpeta
+Choose ZIP
+= Elegir ZIP
+Close
+= Cerrar
+App storage is unavailable.
+= El almacenamiento de la app no está disponible.
+Quit the game before importing or replacing its maps.
+= Cierra el juego antes de importar o reemplazar sus mapas.
+No document picker is available: ¶
+= No hay selector de documentos: ¶
+Document tree is too large, too deep or contains a cycle
+= La carpeta es demasiado grande, demasiado profunda o tiene un ciclo
+Cannot read the selected folder
+= No se puede leer la carpeta elegida
+Import cancelled
+= Importación cancelada
+Invalid document name
+= El nombre del documento no es válido
+Duplicate document or too many files
+= Documento repetido o demasiados archivos
+Cannot read ¶
+= No se puede leer ¶
+Folder permission was revoked
+= Se quitó el permiso de la carpeta
+Finish the current operation and quit the game before importing.
+= Termina lo que se está haciendo y cierra el juego antes de importar.
+Checking and staging files…
+= Revisando y preparando los archivos…
+Cannot read the selected archive
+= No se puede leer el archivo elegido
+Replace installed package?
+= ¿Reemplazar el paquete instalado?
+Install MCC content?
+= ¿Instalar el contenido de MCC?
+ maps, ¶
+=  mapas, ¶
+ MiB\n
+=  MiB\n
+Destination: mcc_maps/
+= Destino: mcc_maps/
+\n\nThis replaces the existing package contents. Game saves are preserved.
+= \n\nEsto reemplaza lo que tiene el paquete. Las partidas guardadas se conservan.
+Replace
+= Reemplazar
+Install
+= Instalar
+Cancel
+= Cancelar
+Quit the game before installing maps.
+= Cierra el juego antes de instalar mapas.
+Installing…
+= Instalando…
+Installed in mcc_maps/
+= Instalado en mcc_maps/
+. Start the game to refresh the map list. ¶
+= . Abre el juego para actualizar la lista de mapas. ¶
+For mission ordering and progression, enable Campaign Missions in Settings > Online > Map Sharing > MCC Packages ¶
+= Para el orden y el avance de las misiones, activa Misiones de campaña en Ajustes > En línea > Compartir mapas > Paquetes de MCC ¶
+(Network Setup in other menu styles). ¶
+= (Red, en los otros estilos de menú). ¶
+Maps that use shared resources also need the matching resource set.
+= Los mapas que usan recursos compartidos también necesitan esos recursos.
+Import failed: ¶
+= La importación falló: ¶
+
+## port/android/app/src/main/java/com/halo/decomp/MccPackageImporter.java
+Too many archive entries
+= El archivo tiene demasiadas entradas
+This import was already installed
+= Esto ya se instaló
+Import destination changed after preparation
+= El destino cambió después de prepararlo
+The destination is a symbolic link
+= El destino es un enlace simbólico
+Package already exists; replacement requires confirmation
+= El paquete ya existe; para reemplazarlo hay que confirmar
+Restore failed; previous package retained at ¶
+= La restauración falló; el paquete anterior quedó en ¶
+Destination directories must not be symbolic links
+= Las carpetas de destino no pueden ser enlaces simbólicos
+Destination is a symbolic link
+= El destino es un enlace simbólico
+Ambiguous destination names: ¶
+= Nombres de destino que se confunden: ¶
+Invalid import destination
+= El destino no es válido
+Import recovery needs attention: ¶
+= La recuperación de la importación necesita revisión: ¶
+Invalid package path
+= La ruta del paquete no es válida
+Package path is too deep
+= La ruta del paquete es demasiado profunda
+Unsafe package path: ¶
+= Ruta del paquete no segura: ¶
+Missing or oversized campaign metadata
+= Faltan los datos de la campaña o son demasiado grandes
+Storage unavailable
+= Almacenamiento no disponible
+Another import is in progress
+= Ya hay otra importación en curso
+Too many files or duplicate package path
+= Demasiados archivos o una ruta repetida en el paquete
+Import cancelled
+= Importación cancelada
+Package exceeds import size limits
+= El paquete pasa del tamaño que se puede importar
+Select one resource set; multiple ¶
+= Elige un solo grupo de recursos; se encontraron varios ¶
+ files found
+=
+Missing or truncated ¶
+= Falta o está cortado: ¶
+ shared resources
+=  recursos compartidos
+Choose one Workshop package at a time
+= Elige un paquete del Workshop a la vez
+Select the complete package containing ModInfo.json
+= Elige el paquete completo, el que tiene ModInfo.json
+Choose a package name of 1-40 letters, digits, spaces, underscores or hyphens
+= Elige un nombre de paquete de 1 a 40 letras, números, espacios, guiones bajos o guiones
+Unsupported nested map path: ¶
+= Ruta de mapa en subcarpetas que no se puede usar: ¶
+Unlaunchable MCC map name: ¶
+= Nombre de mapa de MCC que no se puede abrir: ¶
+Conflicting flattened package files: ¶
+= Archivos del paquete que chocan al juntarlos: ¶
+Package has no supported MCC maps or exceeds the map limit
+= El paquete no tiene mapas de MCC que se puedan usar o tiene demasiados
+Campaign must declare 1-64 missions
+= La campaña debe tener de 1 a 64 misiones
+Unsupported campaign mission kind
+= Tipo de misión de campaña que no se puede usar
+Missing, duplicate or non-campaign mission: ¶
+= Misión que falta, repetida o que no es de campaña: ¶
+Invalid Halo 1 MCC map header: ¶
+= Encabezado de mapa de Halo 1 de MCC no válido: ¶
+
+## port/android/app/src/main/java/com/halo/decomp/MccJson.java
+Metadata exceeds 256 KiB
+= Los datos pasan de 256 KiB
+Trailing JSON data
+= Sobran datos JSON al final
+Invalid JSON near character ¶
+= JSON no válido cerca del carácter ¶
+Metadata nesting or token limit exceeded
+= Los datos tienen demasiados niveles o elementos
+Incomplete JSON
+= JSON incompleto
+Invalid JSON value
+= Valor JSON no válido
+Control character in JSON string
+= Un carácter de control en un texto JSON
+Incomplete Unicode escape
+= Escape Unicode incompleto
+Invalid Unicode escape
+= Escape Unicode no válido
+NUL in metadata
+= Un NUL en los datos
+Invalid JSON escape
+= Escape JSON no válido
+Unterminated JSON string
+= Texto JSON sin terminar
+
+## port/android/app/src/main/java/com/halo/decomp/BackupActivity.java
+Saved games and settings
+= Partidas guardadas y ajustes
+The game is running. Quit it from its main menu first.
+= El juego está abierto. Ciérralo primero desde su menú principal.
+The app's storage is not available, so nothing can be backed up or restored.
+= El almacenamiento de la app no está disponible: no se puede copiar ni recuperar nada.
+Working...
+= Trabajando...
+The last backup may not have finished. Press Back up to make it again.
+= Puede que la última copia no haya terminado. Toca Hacer copia para hacerla otra vez.
+The last restore may not have finished. Press Restore to choose the backup again.
+= Puede que la última recuperación no haya terminado. Toca Recuperar para elegir la copia otra vez.
+A backup holds your profiles with their saved games, the settings (config.toml ¶
+= Una copia guarda tus perfiles con sus partidas, los ajustes (config.toml ¶
+and the server browser's favorites) and the touch layout. It does not hold the maps: the disc ¶
+= y los favoritos del buscador de servidores) y la distribución táctil. No guarda los mapas: la imagen ¶
+image gives those back. Quit the game from its main menu before you back up or restore.
+= del disco los devuelve. Cierra el juego desde su menú principal antes de copiar o recuperar.
+A backup holds your profiles' friend identity, so keep the file private and do not ¶
+= Una copia guarda la identidad de amigos de tus perfiles, así que guarda el archivo en privado y no ¶
+share it: anyone with it can act as you to your friends. Restoring it on a second phone gives ¶
+= lo compartas: quien lo tenga puede hacerse pasar por ti ante tus amigos. Recuperarlo en otro teléfono les da ¶
+both phones the same friend code.
+= a los dos el mismo código de amigo.
+Back up
+= Hacer copia
+Restore
+= Recuperar
+The game is running
+= El juego está abierto
+Quit the game from its main menu first, then try again.
+= Cierra primero el juego desde su menú principal y vuelve a intentarlo.
+Check again
+= Revisar otra vez
+Cancel
+= Cancelar
+This device has no file picker.
+= Este aparato no tiene selector de archivos.
+Writing the backup...
+= Escribiendo la copia...
+The file could not be opened.
+= No se pudo abrir el archivo.
+The game was started while the backup was written, so the backup ¶
+= El juego se abrió mientras se escribía la copia, así que la copia ¶
+was removed. Quit the game and back up again.
+= se borró. Cierra el juego y haz la copia otra vez.
+The backup is written
+= Copia hecha
+ One profile folder could not be read and was left out.
+=  Una carpeta de perfil no se pudo leer y quedó por fuera.
+ profile folders could not be read and were left out.
+=  carpetas de perfil no se pudieron leer y quedaron por fuera.
+Reading the backup...
+= Leyendo la copia...
+This backup is empty: it holds no profiles, no settings and no touch layout.
+= Esta copia está vacía: no tiene perfiles, ni ajustes, ni distribución táctil.
+It holds this profile:
+= Tiene este perfil:
+It holds these profiles:
+= Tiene estos perfiles:
+It holds no profiles.
+= No tiene perfiles.
+\n\nMade by build ¶
+= \n\nHecha por la build ¶
+ on ¶
+=  el ¶
+\n\nMade on ¶
+= \n\nHecha el ¶
+\n\nNone of these profiles is on this phone, so restoring them replaces no profile.
+= \n\nNinguno de estos perfiles está en este teléfono, así que recuperarlos no reemplaza ningún perfil.
+\n\nRestoring the profiles replaces this profile on this phone whole:
+= \n\nRecuperar los perfiles reemplaza entero este perfil de este teléfono:
+\n\nRestoring the profiles replaces these profiles on this phone whole:
+= \n\nRecuperar los perfiles reemplaza enteros estos perfiles de este teléfono:
+\nAnything newer in it on this phone, such as campaign progress, is lost.
+= \nLo más nuevo que tenga en este teléfono, como el avance de la campaña, se pierde.
+\nAnything newer in them on this phone, such as campaign progress, is lost.
+= \nLo más nuevo que tengan en este teléfono, como el avance de la campaña, se pierde.
+\n\nRestoring the settings overwrites config.toml
+= \n\nRecuperar los ajustes reemplaza config.toml
+ and the server browser's favorites
+=  y los favoritos del buscador de servidores
+ on this phone.
+=  de este teléfono.
+\n\nRestoring the touch layout overwrites the one on this phone.
+= \n\nRecuperar la distribución táctil reemplaza la de este teléfono.
+Profiles and saved games
+= Perfiles y partidas guardadas
+Settings
+= Ajustes
+Touch layout
+= Distribución táctil
+Restore from this backup?
+= ¿Recuperar desde esta copia?
+Nothing was chosen, so nothing was restored.
+= No se eligió nada, así que no se recuperó nada.
+Restoring...
+= Recuperando...
+Restored
+= Recuperado
+ The profiles that were already on this phone were replaced; the others stay.
+=  Los perfiles que ya estaban en este teléfono se reemplazaron; los demás se quedan.
+Not enough space: the backup needs ¶
+= No hay espacio suficiente: la copia necesita ¶
+ MB and the phone has ¶
+=  MB y el teléfono tiene ¶
+ MB free.
+=  MB libres.
+Another restore is running. Wait for it to finish.
+= Ya hay otra recuperación en curso. Espera a que termine.
+Could not create ¶
+= No se pudo crear ¶
+The touch layout in this backup cannot be read. ¶
+= La distribución táctil de esta copia no se puede leer. ¶
+Untick Touch layout and restore again.
+= Desmarca Distribución táctil y recupera otra vez.
+The profiles were restored, but the touch layout could not be saved.
+= Los perfiles se recuperaron, pero la distribución táctil no se pudo guardar.
+The touch layout could not be saved.
+= La distribución táctil no se pudo guardar.
+1 profile
+= 1 perfil
+ profiles
+=  perfiles
+the settings
+= los ajustes
+the touch layout
+= la distribución táctil
+, but there was nothing to put in it
+= , pero no había nada que poner
+: nothing
+= : nada
+ and ¶
+=  y ¶
+The operation did not complete: ¶
+= No se pudo terminar: ¶
+
+## port/android/app/src/main/java/com/halo/decomp/BackupArchive.java
+Could not create ¶
+= No se pudo crear ¶
+The touch layout is larger than ¶
+= La distribución táctil pasa de ¶
+ bytes.
+=  bytes.
+There is no staging folder to restore into.
+= No hay carpeta temporal donde recuperar.
+Could not keep ¶
+= No se pudo conservar ¶
+The profiles were restored, but ¶
+= Los perfiles se recuperaron, pero ¶
+ of ¶
+=  de ¶
+ profiles was
+=  perfiles se
+ profiles were
+=  perfiles se
+ restored, but ¶
+=  recuperaron, pero ¶
+The file ¶
+= El archivo ¶
+ is larger than ¶
+=  pasa de ¶
+ bytes, so it looks damaged.
+=  bytes: parece dañado.
+The staging folder is not empty: ¶
+= La carpeta temporal no está vacía: ¶
+the start of the file
+= el comienzo del archivo
+This file is not a GOAT H1 backup: its first entry is ¶
+= Este archivo no es una copia de GOAT H1: su primera entrada es ¶
+, not ¶
+= , no ¶
+The backup has a second marker entry, ¶
+= La copia tiene una segunda entrada de marca, ¶
+The entry ¶
+= La entrada ¶
+ is a folder, which a backup never holds.
+=  es una carpeta, y una copia nunca las tiene.
+ has an unsafe name.
+=  tiene un nombre no seguro.
+ is not part of a GOAT H1 backup.
+=  no es parte de una copia de GOAT H1.
+ appears twice in the backup.
+=  sale dos veces en la copia.
+The backup holds more than ¶
+= La copia tiene más de ¶
+ profiles; the entry ¶
+=  perfiles; la entrada ¶
+ is one too many.
+=  sobra.
+The backup is damaged or ends early, near ¶
+= La copia está dañada o se corta antes, cerca de ¶
+This file is not a GOAT H1 backup: it has no ¶
+= Este archivo no es una copia de GOAT H1: no tiene la entrada ¶
+ entry.
+= .
+The backup ends early: it should hold ¶
+= La copia se corta antes: debería tener ¶
+ profiles but holds ¶
+=  perfiles pero tiene ¶
+The backup ends early: ¶
+= La copia se corta antes: ¶
+ is missing.
+=  falta.
+ is there but the marker does not list it.
+=  está, pero la marca no lo nombra.
+ in the backup is incomplete: ¶
+=  de la copia está incompleto: ¶
+The profile ¶
+= El perfil ¶
+ in the backup is incomplete: it needs
+=  de la copia está incompleto: necesita
+ exactly one of ¶
+=  solo uno de ¶
+ and ¶
+=  y ¶
+ entries.
+=  entradas.
+The backup holds more entries than its marker lists: ¶
+= La copia tiene más entradas de las que nombra su marca: ¶
+The backup's marker is damaged.
+= La marca de la copia está dañada.
+This file is not a GOAT H1 backup: the marker does not say ¶
+= Este archivo no es una copia de GOAT H1: la marca no dice ¶
+The backup marker has no readable version.
+= La marca de la copia no tiene una versión que se pueda leer.
+This backup was made by a newer version of the app (format ¶
+= Esta copia la hizo una versión más nueva de la app (formato ¶
+). Update the app to restore it.
+= ). Actualiza la app para recuperarla.
+The backup marker has no readable ¶
+= La marca de la copia no tiene un campo que se pueda leer: ¶
+ field.
+= .
+The backup marker has no readable favorites field.
+= La marca de la copia no tiene un campo de favoritos que se pueda leer.
+ count.
+=  (cantidad).
+The backup marker lists ¶
+= La marca de la copia nombra ¶
+; at most ¶
+= ; el máximo es ¶
+ are allowed.
+= .
+ bytes, so the backup looks damaged.
+=  bytes: la copia parece dañada.
+The backup is larger than it can be (more than ¶
+= La copia es más grande de lo que puede ser (más de ¶
+ bytes inflated), at the entry ¶
+=  bytes descomprimida), en la entrada ¶
+ would land outside the restore folder.
+=  quedaría fuera de la carpeta de recuperación.
+Could not move ¶
+= No se pudo mover ¶
+ to ¶
+=  a ¶
+
+# ---------------------------------------------------------------- el juego (C)
+
+## port/linux/game/menu_functions.c
+# (mapas de MCC)
+Open folder to\r\nchoose a map.
+= Abre la carpeta para\r\nelegir un mapa.
+No MCC maps found\r\nin this category.
+= No hay mapas de MCC\r\nen esta categoria.
+# (giroscopio)
+CONNECTED
+= CONECTADO
+STEAM INPUT HAS IT
+= LO TIENE STEAM INPUT
+NONE CONNECTED
+= NINGUNO CONECTADO
+HOLD STILL
+= NO LO MUEVAS
+DONE
+= LISTO
+Steam Input has the controls: it passes no gyro to GOAT H1.|To aim with the Steam Deck's gyro: Steam > GOAT H1 > controller icon > Disable Steam Input, then start GOAT H1 again.
+= Steam Input tiene los controles: no le pasa el giroscopio a GOAT H1.|Para apuntar con el giroscopio del Steam Deck: Steam > GOAT H1 > icono del control > Disable Steam Input, y vuelve a abrir GOAT H1.
+Steam Input has the controller: it passes no gyro to GOAT H1.|To aim with its gyro: in Steam, GOAT H1's Properties > Controller > Disable Steam Input, then start GOAT H1 again.
+= Steam Input tiene el control: no le pasa el giroscopio a GOAT H1.|Para apuntar con su giroscopio: en Steam, Propiedades de GOAT H1 > Controller > Disable Steam Input, y vuelve a abrir GOAT H1.
+# (Discord, enlace con los servidores maestros)
+LINKED
+= ENLAZADO
+WAITING
+= ESPERANDO
+REVOKED
+= ANULADO
+EXPIRED
+= VENCIDO
+LINK NEEDED
+= FALTA ENLAZAR
+NOT LINKED
+= SIN ENLAZAR
+SELECT AGAIN
+= ELIGE OTRA VEZ
+CODE %s
+= CODIGO %s
+LINK
+= ENLAZAR
+Linked as %s. The servers this master server lists let you in while you use a VPN. Select to link again.
+= Enlazado como %s. Los servidores que lista este servidor maestro te dejan entrar aunque uses una VPN. Eligelo para enlazar otra vez.
+Finish in your browser: check that the page shows the code %s, then sign in with Discord. Select to open the page again.
+= Termina en tu navegador: revisa que la pagina muestre el codigo %s y entra con Discord. Eligelo para abrir la pagina otra vez.
+This master server revoked the link. Select to link your Discord account again in your browser.
+= Este servidor maestro anulo el enlace. Eligelo para enlazar tu cuenta de Discord otra vez en tu navegador.
+Linked as %s, but this master server has not renewed the link. It renews by itself when the master answers; select to link again.
+= Enlazado como %s, pero este servidor maestro no ha renovado el enlace. Se renueva solo cuando el maestro responde; eligelo para enlazar otra vez.
+A server you tried to join blocks VPNs and is listed by this master server. Select to link your Discord account with it in your browser, then join again.
+= Un servidor al que intentaste entrar bloquea las VPN y lo lista este servidor maestro. Eligelo para enlazar con el tu cuenta de Discord en tu navegador, y vuelve a entrar.
+Select to open this master server's link page in your browser and sign in with Discord. The servers it lists then let you in while you use a VPN.
+= Eligelo para abrir en tu navegador la pagina de enlace de este servidor maestro y entrar con Discord. Asi, los servidores que lista te dejan entrar aunque uses una VPN.
+Linked as %s with %d of the %d master servers. The servers they list let you in while you use a VPN.
+= Enlazado como %s con %d de los %d servidores maestros. Los servidores que listan te dejan entrar aunque uses una VPN.
+Finish in your browser: check that the page shows the code %s, then sign in with Discord. This page shows the link once the master server confirms it.
+= Termina en tu navegador: revisa que la pagina muestre el codigo %s y entra con Discord. Esta pagina muestra el enlace cuando el servidor maestro lo confirme.
+Linked as %s, but no master server has renewed the link. It renews by itself when one answers.
+= Enlazado como %s, pero ningun servidor maestro ha renovado el enlace. Se renueva solo cuando uno responde.
+A master server revoked the link. Select it below to link again.
+= Un servidor maestro anulo el enlace. Eligelo abajo para enlazar otra vez.
+A server you tried to join blocks VPNs. Link your Discord account with %s, below, to join it while you use one.
+= Un servidor al que intentaste entrar bloquea las VPN. Enlaza tu cuenta de Discord con %s, abajo, para entrar aunque uses una.
+Not linked. Select a master server below to link your Discord account with it in your browser: servers that block VPNs then let you in while you use one.
+= Sin enlazar. Elige abajo un servidor maestro para enlazar con el tu cuenta de Discord en tu navegador: asi, los servidores que bloquean las VPN te dejan entrar aunque uses una.
+Select UNLINK again to forget the linked account on this device. You can link it again at any time.
+= Elige DESENLAZAR otra vez para olvidar la cuenta enlazada en este aparato. Puedes enlazarla otra vez cuando quieras.
+# (VSync variable)
+For a G-SYNC or FreeSync display: VSync on and the frame rate held just under the refresh rate, so each frame shows as soon as it is ready, without tearing. No variable refresh screen found. Turn it on in your display or driver settings.
+= Para una pantalla G-SYNC o FreeSync: VSync encendido y los cuadros justo por debajo del refresco, asi cada cuadro sale apenas esta listo, sin cortes. No se encontro una pantalla de refresco variable. Activalo en los ajustes de tu pantalla o del controlador.
+For a G-SYNC or FreeSync display: VSync on and the frame rate held just under the refresh rate, so each frame shows as soon as it is ready, without tearing. A variable refresh screen was found: Auto has it on.
+= Para una pantalla G-SYNC o FreeSync: VSync encendido y los cuadros justo por debajo del refresco, asi cada cuadro sale apenas esta listo, sin cortes. Se encontro una pantalla de refresco variable: Auto lo enciende.
+For a G-SYNC or FreeSync display: VSync on and the frame rate held just under the refresh rate, so each frame shows as soon as it is ready, without tearing. Turn on if your screen has G-Sync or FreeSync enabled.
+= Para una pantalla G-SYNC o FreeSync: VSync encendido y los cuadros justo por debajo del refresco, asi cada cuadro sale apenas esta listo, sin cortes. Enciendelo si tu pantalla tiene G-Sync o FreeSync activado.
+Set by macOS: Metal and ProMotion match the display's refresh to the frames themselves.
+= Lo pone macOS: Metal y ProMotion ajustan solos el refresco de la pantalla a los cuadros.
+# (version)
+BUILD %ld
+= BUILD %ld
+LOCAL BUILD
+= BUILD LOCAL
+|%s. Made from the Xbox game's build 01.01.14.2342.%s%s
+= |%s. Hecho a partir de la build 01.01.14.2342 del juego de Xbox.%s%s
+# (borrar caches, importar de MCC)
+AT NEXT START
+= AL PROXIMO INICIO
+These %s are cleared the next time the game starts, before anything uses them, and made again as you play: that start takes longer.|Select CLEAR CACHES again to keep them.
+= Estos %s se borran la proxima vez que abra el juego, antes de que algo los use, y se vuelven a crear mientras juegas: ese inicio tarda mas.|Elige BORRAR CACHES otra vez para conservarlos.
+Select CLEAR CACHES again to clear these %s at the next start.
+= Elige BORRAR CACHES otra vez para borrar estos %s en el proximo inicio.
+VOICES
+= VOCES
+TEXTURES
+= TEXTURAS
+CHOOSE MCC
+= ELEGIR MCC
+IMPORT
+= IMPORTAR
+UPDATE
+= ACTUALIZAR
+IMPORTED
+= IMPORTADO
+REMOVE
+= QUITAR
+NONE
+= NINGUNO
+Select REMOVE MCC IMPORT again to delete what was imported.
+= Elige QUITAR LO IMPORTADO DE MCC otra vez para borrar lo importado.
+Select IMPORT FROM MCC again to stop the import.
+= Elige IMPORTAR DE MCC otra vez para detener la importacion.
+Importing from your MCC install. You can keep playing; it takes a few minutes. Select it twice to stop.
+= Importando de tu MCC instalado. Puedes seguir jugando; tarda unos minutos. Eligelo dos veces para detenerlo.
+No MCC install was found in your Steam libraries. Select it to pick MCC's MCC-WindowsNoEditor.pak, in its MCC\\Content\\Paks folder.
+= No se encontro MCC en tus bibliotecas de Steam. Eligelo para escoger el MCC-WindowsNoEditor.pak de MCC, en su carpeta MCC\\Content\\Paks.
+MCC or your maps changed since the import. Select it to import again.%s%s
+= MCC o tus mapas cambiaron desde la importacion. Eligelo para importar otra vez.%s%s
+|Last time: ¶
+= |La ultima vez: ¶
+Last import: %s.
+= Ultima importacion: %s.
+# (el recuadro de ayuda: busqueda, colores)
+SETTINGS
+= AJUSTES
+SEARCH
+= BUSCAR
+Random
+= Al azar
+Current color
+= Color actual
+Each game picks a color no one else has.
+= Cada partida elige un color que nadie mas tenga.
+Your armor in multiplayer games.
+= Tu armadura en las partidas multijugador.
+# (avisos)
+Choose a player profile\r\nfirst (Profiles, on the\r\nmain menu).
+= Primero elige un perfil\r\nde jugador (Perfiles, en\r\nel menu principal).
+Player 2 chooses their\r\nprofile with their own\r\ncontroller.
+= El jugador 2 elige su\r\nperfil con su propio\r\ncontrol.
+# (teclas: el nombre de cada accion)
+MOVE FORWARD
+= AVANZAR
+MOVE BACKWARD
+= RETROCEDER
+STRAFE LEFT
+= IR A LA IZQUIERDA
+STRAFE RIGHT
+= IR A LA DERECHA
+JUMP
+= SALTAR
+CROUCH
+= AGACHARSE
+FIRE
+= DISPARAR
+THROW GRENADE
+= LANZAR GRANADA
+MELEE
+= GOLPE
+RELOAD
+= RECARGAR
+ZOOM
+= ZOOM
+SWITCH WEAPON
+= CAMBIAR ARMA
+SWITCH GRENADE
+= CAMBIAR GRANADA
+ACTION
+= ACCION
+FLASHLIGHT
+= LINTERNA
+SHOW SCORES
+= VER PUNTAJES
+PAUSE MENU
+= MENU DE PAUSA
+SCREENSHOT
+= CAPTURA DE PANTALLA
+SAVE REPORT
+= GUARDAR REPORTE
+CLIP
+= CLIP
+PUSH TO TALK
+= PULSAR PARA HABLAR
+CHAT
+= CHAT
+TEAM CHAT
+= CHAT DE EQUIPO
+ACCEPT INVITE
+= ACEPTAR INVITACION
+VOTE YES
+= VOTAR SI
+VOTE NO
+= VOTAR NO
+PING
+= PING
+WALK
+= CAMINAR
+SPARTAN LINK
+= ENLACE SPARTAN
+HIDE HUD
+= OCULTAR HUD
+ZOOM IN
+= ACERCAR ZOOM
+ZOOM OUT
+= ALEJAR ZOOM
+SECONDARY FIRE
+= DISPARO SECUNDARIO
+PRESS A KEY
+= PULSA UNA TECLA
+Enter, A or a click takes the next key or button pressed for the binding chosen; left and right choose which of the two, as does the pointer.|A key put here leaves any other action it was on.
+= Enter, A o un clic toma la siguiente tecla o boton que pulses para la asignacion elegida; izquierda y derecha eligen cual de las dos, igual que el puntero.|Una tecla puesta aqui deja la otra accion que tenia.
+Press a key or a mouse button, or turn the wheel.|Escape cancels; Delete leaves it without one.
+= Pulsa una tecla o un boton del raton, o gira la rueda.|Escape cancela; Suprimir la deja sin ninguna.
+That was this action's only key, and the game needs one for it. Give it another key first.
+= Esa era la unica tecla de esta accion, y el juego necesita una. Dale otra tecla primero.
+# (mods)
+No mods
+= Sin mods
+Each mod is a folder of its own in the mods folder, beside the maps folder.
+= Cada mod es una carpeta propia dentro de la carpeta mods, al lado de la carpeta de mapas.
+%s\nPriority: %d of %d
+= %s\nPrioridad: %d de %d
+Cannot be played
+= No se puede jugar
+On
+= Encendido
+Off
+= Apagado
+ON
+= SI
+OFF
+= NO
+# (partidas y servidores)
+CTF
+= BANDERA
+SLAYER
+= ASESINO
+ODDBALL
+= BOLA
+KING OF THE HILL
+= REY DE LA COLINA
+RACE
+= CARRERA
+%s\r\nTeams\r\nRound time: %d min
+= %s\r\nEquipos\r\nTiempo por ronda: %d min
+%s\r\nTeams\r\nUntil no human is left
+= %s\r\nEquipos\r\nHasta que no quede ningun humano
+%s\r\nFree for all\r\nA kill with each weapon
+= %s\r\nTodos contra todos\r\nUna baja con cada arma
+%s\r\nSquads of two\r\nThe last squad alive wins
+= %s\r\nEscuadras de dos\r\nGana la ultima escuadra viva
+%s\r\n%s\r\nScore to win: %ld
+= %s\r\n%s\r\nPuntos para ganar: %ld
+Teams
+= Equipos
+Free for all
+= Todos contra todos
+NONE: LOCAL NETWORK ONLY
+= NINGUNA: SOLO RED LOCAL
+INTERNET PLAY IS OFF (SETTINGS)
+= JUEGO POR INTERNET APAGADO (AJUSTES)
+MADE WHEN THE GAME STARTS
+= SE CREA AL ABRIR EL JUEGO
+PASSWORD
+= CONTRASENA
+The password players type to join
+= La contrasena que escriben los jugadores para entrar
+GAME NAME
+= NOMBRE DE LA PARTIDA
+The name the game shows in the lists of games
+= El nombre que muestra la partida en las listas
+CO-OP
+= COOPERATIVO
+PLAYERS
+= JUGADORES
+SERVER
+= SERVIDOR
+MAP
+= MAPA
+MODE
+= MODO
+GOAT H1 Dedicated Servers
+= Servidores dedicados de GOAT H1
+Hosted Servers
+= Servidores de jugadores
+YOUR FRIENDS' GAMES
+= PARTIDAS DE TUS AMIGOS
+PUBLIC CO-OP GAMES
+= PARTIDAS COOPERATIVAS PUBLICAS
+Legacy (Slow) Servers
+= Servidores clasicos (lentos)
+# (prefijos de "No %sgames right now.": "No hay partidas %sahora.")
+dedicated server ¶
+= de servidor dedicado ¶
+GOAT H1 ¶
+= de GOAT H1 ¶
+Legacy ¶
+= clasicas ¶
+co-op ¶
+= cooperativas ¶
+Copy an invite link, then choose PASTE LINK below,\r\nor accept a Discord invite.
+= Copia un enlace de invitacion y elige PEGAR ENLACE abajo,\r\no acepta una invitacion de Discord.
+Internet play is off.\r\nTurn it on in Settings, Online.
+= El juego por Internet esta apagado.\r\nActivalo en Ajustes, En linea.
+The server browser is off\r\n(network.public_lobby).
+= El buscador de servidores esta apagado\r\n(network.public_lobby).
+Looking for public games...
+= Buscando partidas publicas...
+No servers match your search.
+= Ningun servidor coincide con tu busqueda.
+%d %s hidden by your filters.\r\nChoose FILTERS to change them.
+= %d %s fuera por tus filtros.\r\nElige FILTROS para cambiarlos.
+game is
+= partida esta
+games are
+= partidas estan
+No co-op games right now \x00B7 Host one
+= No hay partidas cooperativas ahora \x00B7 Crea una
+None of your favorites is online.\r\n%s
+= Ninguno de tus favoritos esta en linea.\r\n%s
+None of your favorites is open.\r\n%s
+= Ninguno de tus favoritos esta abierto.\r\n%s
+Choose FAVORITE on a game to add it.
+= Elige FAVORITO en una partida para agregarla.
+No %sgames right now.
+= No hay partidas %sahora.
+No %sgames on your network.
+= No hay partidas %sen tu red.
+No games on your network yet.\r\nHost one from Create Game.
+= Todavia no hay partidas en tu red.\r\nCrea una en Crear partida.
+%d %s on a newer version.\r\nUpdate GOAT H1 to join %s.
+= %d %s en una version mas nueva.\r\nActualiza GOAT H1 para %s.
+it
+= entrar
+them
+= entrar
+No public games found.
+= No se encontraron partidas publicas.
+Offline: last seen %s.
+= Sin conexion: visto por ultima vez %s.
+OFFLINE
+= SIN CONEXION
+%d ms
+= %d ms
+Measuring...
+= Midiendo...
+Not measured
+= Sin medir
+This network
+= Esta red
+Not reached
+= Sin respuesta
+GOAT H1
+= GOAT H1
+LEGACY
+= CLASICO
+%d TICK
+= %d TICK
+OPENCE CAN JOIN
+= OPENCE PUEDE ENTRAR
+Offline
+= Sin conexion
+%d/%d \x00B7 %d BOT%s
+= %d/%d \x00B7 %d BOT%s
+On %d machines.
+= En %d equipos.
+Room for your party (%d). ¶
+= Hay cupo para tu grupo (%d). ¶
+Room for your party (%d), but places aren't held. ¶
+= Hay cupo para tu grupo (%d), pero los puestos no se reservan. ¶
+No room for your party of %d. ¶
+= No hay cupo para tu grupo de %d. ¶
+Playlist: %s. ¶
+= Lista de juego: %s. ¶
+A dedicated server%s%s%s%s. ¶
+= Un servidor dedicado%s%s%s%s. ¶
+ by ¶
+=  de ¶
+Full or starting. ¶
+= Lleno o empezando. ¶
+Under way: its lobby shows first. ¶
+= En curso: primero sale su sala. ¶
+It has a password. ¶
+= Tiene contrasena. ¶
+SORT: %s
+= ORDEN: %s
+%d OF %d GAMES    %ld %s
+= %d DE %d PARTIDAS    %ld %s
+PLAYER
+= JUGADOR
+%d %s    %ld %s
+= %d %s    %ld %s
+GAME
+= PARTIDA
+GAMES
+= PARTIDAS
+Connected through a relay.\r\nJoining...
+= Conectado por un relevo.\r\nEntrando...
+Joining...
+= Entrando...
+Trying a relay...\r\n(try %d)
+= Probando un relevo...\r\n(intento %d)
+Opening a path to the host...\r\n(try %d)
+= Abriendo camino al anfitrion...\r\n(intento %d)
+Finding the host...
+= Buscando al anfitrion...
+INTERNET PLAY IS OFF
+= JUEGO POR INTERNET APAGADO
+Turn it on in Settings,\r\nOnline.
+= Activalo en Ajustes,\r\nEn linea.
+Internet play is off.
+= El juego por Internet esta apagado.
+CAN'T GET ONLINE
+= NO HAY CONEXION
+Check your internet\r\nconnection, then RETRY.
+= Revisa tu conexion a\r\nInternet y REINTENTA.
+Check your internet connection.
+= Revisa tu conexion a Internet.
+GAME NOT FOUND
+= NO SE ENCONTRO LA PARTIDA
+The game may have ended,\r\nor its host is offline.\r\nTry another game.
+= La partida pudo terminar,\r\no su anfitrion no esta.\r\nPrueba otra partida.
+The game may have ended,\r\nor its host is offline.\r\nAsk the host for a new\r\ninvite link.
+= La partida pudo terminar,\r\no su anfitrion no esta.\r\nPidele al anfitrion un\r\nenlace nuevo.
+The game may have ended.
+= La partida pudo terminar.
+NETWORK BLOCKED
+= RED BLOQUEADA
+Your network is blocking\r\nthe connection. Turn on\r\nOPEN ROUTER PORT in\r\nSettings, Online.
+= Tu red bloquea la\r\nconexion. Activa ABRIR\r\nPUERTO DEL ROUTER en\r\nAjustes, En linea.
+Your network is blocking\r\nthe connection. Try\r\nanother network (Wi-Fi\r\ninstead of mobile data).
+= Tu red bloquea la\r\nconexion. Prueba otra\r\nred (Wi-Fi en vez de\r\ndatos moviles).
+Your network is blocking\r\nthe connection. Try\r\nanother network, or ask\r\nsomeone else to host.
+= Tu red bloquea la\r\nconexion. Prueba otra\r\nred, o pidele a otro\r\nque sea el anfitrion.
+Your network is blocking it.
+= Tu red la bloquea.
+CAN'T REACH THE HOST
+= NO SE LLEGA AL ANFITRION
+The host's network is\r\nblocking the connection.\r\nAsk the host to turn on\r\nOPEN ROUTER PORT.
+= La red del anfitrion\r\nbloquea la conexion.\r\nPidele que active ABRIR\r\nPUERTO DEL ROUTER.
+The host's network is blocking it.
+= La red del anfitrion la bloquea.
+A network is blocking the\r\nconnection. Try Wi-Fi\r\ninstead of mobile data,\r\nthen RETRY.
+= Una red bloquea la\r\nconexion. Prueba Wi-Fi\r\nen vez de datos moviles\r\ny REINTENTA.
+A network is blocking the\r\nconnection. RETRY, or ask\r\nthe host to turn on\r\nOPEN ROUTER PORT.
+= Una red bloquea la\r\nconexion. REINTENTA, o\r\npidele al anfitrion que\r\nactive ABRIR PUERTO\r\nDEL ROUTER.
+A network is blocking it.
+= Una red la bloquea.
+the invite's host
+= el anfitrion de la invitacion
+CONNECTING
+= CONECTANDO
+Connecting to %s: %s
+= Conectando con %s: %s
+Couldn't join. %s
+= No se pudo entrar. %s
+Couldn't reach %s. %s
+= No se pudo llegar a %s. %s
+Your friends' co-op games, then everyone's.
+= Las partidas cooperativas de tus amigos, y luego las de todos.
+Choose a game to join it, or host one.
+= Elige una partida para entrar, o crea una.
+Every public game on the Internet, GOAT H1 and Legacy.
+= Todas las partidas publicas en Internet, de GOAT H1 y clasicas.
+JOIN CO-OP
+= ENTRAR A COOPERATIVO
+SERVER BROWSER
+= BUSCAR SERVIDOR
+Games you were invited to, by a link or on Discord.
+= Partidas a las que te invitaron, con un enlace o en Discord.
+Games hosted on your Wi-Fi or local network.
+= Partidas creadas en tu Wi-Fi o red local.
+JOIN BY LINK
+= ENTRAR CON ENLACE
+LOCAL NETWORK
+= RED LOCAL
+1 game
+= 1 partida
+%d games
+= %d partidas
+None found
+= Ninguna
+%d found
+= %d encontradas
+INVITE READY
+= INVITACION LISTA
+PUBLIC GAMES ARE HIDDEN
+= PARTIDAS PUBLICAS OCULTAS
+LOOKING FOR GAMES...
+= BUSCANDO PARTIDAS...
+1 GAME ONLINE
+= 1 PARTIDA EN LINEA
+%d GAMES ONLINE
+= %d PARTIDAS EN LINEA
+1 player in them now
+= 1 jugador en ellas ahora
+%d players in them now
+= %d jugadores en ellas ahora
+WI-FI AND LAN
+= WI-FI Y LAN
+Games hosted on this\r\nnetwork appear as they open.
+= Las partidas de esta red\r\nsalen apenas se abren.
+INVITE LINK COPIED
+= ENLACE COPIADO
+Press %%a-button to join it.
+= Pulsa %%a-button para entrar.
+NO INVITE LINK YET
+= SIN ENLACE TODAVIA
+Copy the link your friend\r\nsent you, then come back.
+= Copia el enlace que te\r\nmando tu amigo y vuelve.
+NOT EVERYONE CAN JOIN
+= NO TODOS PUEDEN ENTRAR
+Some players can't reach\r\nyou. Hosting on another\r\nnetwork may help.
+= Algunos jugadores no te\r\nalcanzan. Crearla en otra\r\nred puede ayudar.
+Some players can't reach\r\nyou. Turn on OPEN ROUTER\r\nPORT in Settings, Online.
+= Algunos jugadores no te\r\nalcanzan. Activa ABRIR\r\nPUERTO DEL ROUTER en\r\nAjustes, En linea.
+NEXT LEVEL
+= SIGUIENTE NIVEL
+INVITE BY LINK
+= INVITAR CON ENLACE
+Your link is copied when\r\nthe game opens.
+= Tu enlace se copia cuando\r\nla partida se abre.
+Players on this network\r\nsee it in LOCAL NETWORK.
+= Los jugadores de esta red\r\nla ven en RED LOCAL.
+TWO PLAYERS, ONE SCREEN
+= DOS JUGADORES, UNA PANTALLA
+HOST A GAME
+= CREAR UNA PARTIDA
+On the Internet, or for\r\nyour local network only.
+= En Internet, o solo para\r\ntu red local.
+THE CAMPAIGN TOGETHER
+= LA CAMPANA JUNTOS
+Online, or split screen\r\non this computer.
+= En linea, o en pantalla\r\ndividida en este equipo.
+THIS COMPUTER ONLY
+= SOLO ESTE EQUIPO
+No network. Add bots in\r\nthe lobby; friends join\r\nwith a controller.
+= Sin red. Agrega bots en\r\nla sala; los amigos entran\r\ncon un control.
+%d GAMETYPES
+= %d TIPOS DE JUEGO
+Slayer, CTF, Oddball, King\r\nof the Hill, Race and yours.
+= Asesino, Bandera, Bola, Rey\r\nde la colina, Carrera y\r\nlos tuyos.
+No link is copied. Copy\r\nthe invite link you were\r\nsent, then PASTE LINK.
+= No hay enlace copiado.\r\nCopia el enlace que te\r\nmandaron y elige PEGAR\r\nENLACE.
+That link can't be joined.\r\nCopy the whole invite link\r\nagain, or ask the host for\r\na new one.
+= No se puede entrar con ese\r\nenlace. Copialo entero\r\notra vez, o pidele al\r\nanfitrion uno nuevo.
+Co-op ¶
+= Cooperativo ¶
+HOST CO-OP
+= CREAR COOPERATIVO
+HOST & MORE
+= CREAR Y MAS
+SOON
+= PRONTO
+The game is full: there's\r\nno room for another\r\nplayer.
+= La partida esta llena: no\r\nhay cupo para otro\r\njugador.
+New player: press START.
+= Jugador nuevo: pulsa START.
+Another controller: START joins.
+= Otro control: START para entrar.
+Next game:\r\n%s\r\n%d vote%s
+= Siguiente partida:\r\n%s\r\n%d voto%s
+%s\r\n%d vote%s\r\n\r\n%d s left\r\n\r\n%s
+= %s\r\n%d voto%s\r\n\r\nQuedan %d s\r\n\r\n%s
+A: vote
+= A: votar
+Your vote
+= Tu voto
+A: change vote
+= A: cambiar voto
+\r\n\r\nJoining from here:
+= \r\n\r\nEntran desde aqui:
+%s\r\n%d of %d players\r\non %d machines
+= %s\r\n%d de %d jugadores\r\nen %d equipos
+%s\r\n\r\nThis game is under way.\r\n\r\n%s
+= %s\r\n\r\nEsta partida esta en curso.\r\n\r\n%s
+JOIN GAME joins it now;\r\nits players show then.
+= UNIRSE A PARTIDA entra\r\nahora; ahi salen sus\r\njugadores.
+It cannot be joined now:\r\nit is loading, over or full.
+= Ahora no se puede entrar:\r\nesta cargando, termino o\r\nesta llena.
+The game is gone.
+= La partida ya no esta.
+Make a player profile\r\nfirst (Settings, MANAGE\r\nPROFILES).
+= Primero crea un perfil\r\nde jugador (Ajustes,\r\nPERFILES).
+Press A to join
+= Pulsa A para entrar
+No controller
+= Sin control
+IN THE GAME
+= EN LA PARTIDA
+CHOOSING
+= ELIGIENDO
+READY
+= LISTO
+1 MORE CAN JOIN
+= 1 MAS PUEDE ENTRAR
+%d MORE CAN JOIN
+= %d MAS PUEDEN ENTRAR
+NO ROOM FOR MORE
+= NO HAY CUPO PARA MAS
+PLAYER %d
+= JUGADOR %d
+In the game. Another controller: press A or START on it to join.
+= En la partida. Otro control: pulsa A o START en el para entrar.
+Left and right: another profile. A: ready. B: leave.
+= Izquierda y derecha: otro perfil. A: listo. B: salir.
+Ready. A or START adds the new players. B: choose again.
+= Listo. A o START agrega a los jugadores nuevos. B: elegir otra vez.
+Ready. Waiting for the others.
+= Listo. Esperando a los demas.
+Press A or START on this controller to join.
+= Pulsa A o START en este control para entrar.
+Connect a controller, then press A on it.
+= Conecta un control y pulsa A en el.
+, TEAMS
+= , EQUIPOS
+Couldn't start the game.\r\nClose any other copy of\r\nGOAT H1 or Halo, then try\r\nagain.
+= No se pudo abrir el juego.\r\nCierra cualquier otra copia\r\nde GOAT H1 o de Halo y\r\nvuelve a intentarlo.
+CONFIRM REMOVAL
+= CONFIRMAR
+REMOVE SELECTED
+= QUITAR LO ELEGIDO
+
+## port/linux/game/mcc_pause.c
+# (la pausa con los datos de MCC; el = de adelante es el boton, en la fuente)
+RESUME GAME
+= VOLVER AL JUEGO
+REVERT TO SAVED
+= VOLVER AL PUNTO GUARDADO
+SAVE AND QUIT
+= GUARDAR Y SALIR
+LEAVE GAME
+= SALIR DE LA PARTIDA
+SETTINGS
+= AJUSTES
+END GAME
+= TERMINAR PARTIDA
+MISSION OBJECTIVES:
+= OBJETIVOS DE LA MISION:
+All progress since the\r\nlast checkpoint will\r\nbe lost.
+= Se perdera todo lo que\r\navanzaste desde el ultimo\r\npunto de control.
+All progress on this \r\nlevel will be lost.
+= Se perdera todo lo que\r\navanzaste en este nivel.
+Saving last checkpoint...\r\nplease don't turn off\r\nyour Xbox console.
+= Guardando el ultimo punto\r\nde control... no apagues\r\nla consola.
+ATTENTION
+= ATENCION
+RESTART LEVEL
+= REINICIAR NIVEL
+=CANCEL
+= =CANCELAR
+=SELECT
+= =ELEGIR
+SAVING...
+= GUARDANDO...
+FRIENDLY FIRE ON
+= FUEGO AMIGO SI
+FRIENDLY FIRE OFF
+= FUEGO AMIGO NO
+
+## port/linux/game/keyboard.c
+A name for the game type
+= Un nombre para el tipo de juego
+A new name
+= Un nombre nuevo
+A name for your profile
+= Un nombre para tu perfil
+Type with your keyboard
+= Escribe con tu teclado
+Hold or right-click a letter for accents
+= Manten o haz clic derecho en una letra para las tildes
+Right-click a letter for accents
+= Haz clic derecho en una letra para las tildes
+%x-button DELETE  %y-button SPACE  %white-button %black-button CURSOR  HOLD %a-button ACCENTS
+= %x-button BORRAR  %y-button ESPACIO  %white-button %black-button CURSOR  MANTEN %a-button TILDES
+%x-button DELETE  %y-button SPACE  %white-button %black-button CURSOR
+= %x-button BORRAR  %y-button ESPACIO  %white-button %black-button CURSOR
+CANCEL
+= CANCELAR
+%b-button CANCEL
+= %b-button CANCELAR
+DONE
+= LISTO
+%start-button DONE
+= %start-button LISTO
+ENTER NAME
+= ESCRIBE EL NOMBRE
+%x-button DELETE  %y-button SPACE
+= %x-button BORRAR  %y-button ESPACIO
+
+## port/linux/game/coop_spectate.c
+JOINING THE GAME\r\nYou spawn beside a teammate once it is safe
+= ENTRANDO A LA PARTIDA\r\nApareces al lado de un companero cuando sea seguro
+You come back beside them once it is safe
+= Vuelves a su lado cuando sea seguro
+You join them when they're on foot
+= Te unes cuando vaya a pie
+SPECTATING %.12s   (A: NEXT)\r\n%s
+= MIRANDO A %.12s   (A: SIGUIENTE)\r\n%s
+VOTED TO SKIP   %d OF %d
+= VOTASTE POR SALTAR   %d DE %d
+TAP SKIP TO VOTE   %d OF %d
+= TOCA SALTAR PARA VOTAR   %d DE %d
+PRESS SPACE OR A TO VOTE TO SKIP   %d OF %d
+= PULSA ESPACIO O A PARA VOTAR POR SALTAR   %d DE %d
+
+## port/linux/game/dead_spectate.c
+\r\nYou come back beside them once it is safe
+= \r\nVuelves a su lado cuando sea seguro
+\r\nYou join them when they're on foot
+= \r\nTe unes cuando vaya a pie
+WATCHING %.12s   %s: NEXT %s%s
+= MIRANDO A %.12s   %s: SIGUIENTE %s%s
+PLAYER
+= JUGADOR
+TEAMMATE
+= COMPANERO
+
+## port/linux/game/hud_key_prompts.c
+Unbound
+= Sin asignar
+Mouse
+= Raton
+BACK
+= ATRAS
+
+## port/linux/game/mcc_ui.c
+Only the host can restart or revert this game.
+= Solo el anfitrion puede reiniciar o volver atras esta partida.
+The game could not be restarted.
+= No se pudo reiniciar la partida.
+Only the host can choose a new game.
+= Solo el anfitrion puede elegir otra partida.
+This round is already ending.
+= Esta ronda ya esta terminando.
+This game does not use teams.
+= Esta partida no usa equipos.
+The host's automatic team balance prevents this team change.
+= El equilibrio automatico de equipos del anfitrion no deja hacer este cambio.
+The team change could not be sent to the host.
+= El cambio de equipo no se pudo enviar al anfitrion.
+This team choice is not supported.
+= No se puede elegir ese equipo.
+There is no saved checkpoint to revert to.
+= No hay un punto de control guardado al cual volver.
+Settings could not be opened for this player.
+= No se pudieron abrir los ajustes de este jugador.
+Only the host can save a checkpoint.
+= Solo el anfitrion puede guardar un punto de control.
+The checkpoint could not be saved.
+= No se pudo guardar el punto de control.
+This map's menu action is not supported by the native game.
+= El juego no puede hacer esa accion del menu de este mapa.
+
+## port/linux/game/network_chat.c
+Text chat is off in this game
+= El chat de texto esta apagado en esta partida
+Links aren't allowed in this game
+= En esta partida no se permiten enlaces
+Too many players are muted
+= Hay demasiados jugadores silenciados
+%s muted for %d minute%s
+= %s silenciado %d minuto%s
+Say /say <words> to tell everyone
+= Escribe /say <palabras> para decirlo a todos
+Nobody else sees that now
+= Nadie mas ve eso ahora
+Say /mute <player> [minutes] or /unmute <player>
+= Escribe /mute <jugador> [minutos] o /unmute <jugador>
+No player's name begins with \"%s\"
+= Ningun jugador tiene un nombre que empiece por \"%s\"
+More than one player's name begins with \"%s\"
+= Hay mas de un jugador cuyo nombre empieza por \"%s\"
+You can't %s yourself
+= No puedes usar %s contigo mismo
+You are muted for %d more minute%s
+= Estas silenciado %d minuto%s mas
+Your line was not sent: it has words this server does not allow
+= Tu mensaje no se envio: tiene palabras que este servidor no permite
+Text chat is off in this lobby
+= El chat de texto esta apagado en esta sala
+In the lobby, mute a player from their card
+= En la sala, silencia a un jugador desde su tarjeta
+There is no vote you can vote in
+= No hay ninguna votacion en la que puedas votar
+Only the host can mute players
+= Solo el anfitrion puede silenciar jugadores
+To everyone in the lobby
+= Para todos en la sala
+To your team
+= Para tu equipo
+To your vehicle
+= Para tu vehiculo
+To everyone
+= Para todos
+What happened?
+= Que paso?
+Say to team:
+= Al equipo:
+Say to vehicle:
+= Al vehiculo:
+Say:
+= Decir:
+(Page Down: newer lines)
+= (Av Pag: lo mas nuevo)
+CHAT
+= CHAT
+ (team):
+=  (equipo):
+ (vehicle):
+=  (vehiculo):
+space
+= espacio
+DEL
+= BORR
+SEND
+= ENVIAR
+
+## port/linux/game/network_party.c
+Joining %s's party
+= Entrando al grupo de %s
+Invite to party
+= Invitar al grupo
+Join their party
+= Unirse a su grupo
+Let into your party
+= Dejar entrar a tu grupo
+Accept party invite
+= Aceptar la invitacion al grupo
+Add friend
+= Agregar amigo
+Invited %s to your party
+= Invitaste a %s a tu grupo
+Asked %s to let you into their party
+= Le pediste a %s entrar a su grupo
+Friend request sent to %s
+= Solicitud de amistad enviada a %s
+Letting %s into your party
+= Dejando entrar a %s a tu grupo
+%s wants to join your party   ¶
+= %s quiere entrar a tu grupo   ¶
+%s invites you to their party   ¶
+= %s te invita a su grupo   ¶
+ Let in
+=  Dejar entrar
+ Join
+=  Entrar
+%s invites you to their party: join from Multiplayer, Friends
+= %s te invita a su grupo: entra desde Multijugador, Amigos
+%s is online
+= %s esta en linea
+%s sent you a friend request: see Multiplayer, Friends
+= %s te envio una solicitud de amistad: mira Multijugador, Amigos
+%s accepted your friend request
+= %s acepto tu solicitud de amistad
+ Join   ¶
+=  Entrar   ¶
+ Not now
+=  Ahora no
+%dpad-down Join   %dpad-up Not now
+= %dpad-down Entrar   %dpad-up Ahora no
+%s asks to join your game   ¶
+= %s pide entrar a tu partida   ¶
+%s asks to join your party   ¶
+= %s pide entrar a tu grupo   ¶
+ Accept   ¶
+=  Aceptar   ¶
+ Decline
+=  Rechazar
+%dpad-down Accept   %dpad-up Decline
+= %dpad-down Aceptar   %dpad-up Rechazar
+a player
+= un jugador
+
+## port/linux/game/network_votekick.c
+end the game
+= terminar la partida
+kick %s
+= expulsar a %s
+yes
+= si
+%s voted %s to %s (%d yes, %d no, %d needed)
+= %s voto %s para %s (%d si, %d no, faltan %d)
+The host has turned votes to end the game off
+= El anfitrion apago las votaciones para terminar la partida
+There is no game running to end
+= No hay una partida en curso que terminar
+The game has only just started
+= La partida apenas empezo
+The vote to end the game passed (%d yes, %d no): the game ends
+= La votacion para terminar la partida paso (%d si, %d no): la partida termina
+%s left during the vote to kick them, kept out for %ld minute%s
+= %s se fue durante la votacion para expulsarlo: queda fuera %ld minuto%s
+%s kicked by vote (%d yes, %d no), kept out for %ld minute%s
+= %s expulsado por votacion (%d si, %d no): queda fuera %ld minuto%s
+The vote to %s failed (%d yes, %d no, %d needed)
+= La votacion para %s fallo (%d si, %d no, faltaban %d)
+vote: not in the vote against you
+= vote: no en la votacion contra ti
+vote: you have not played long enough on this server to vote
+= vote: no has jugado lo suficiente en este servidor para votar
+vote: that vote has ended
+= vote: esa votacion ya termino
+vote: vote yes or no in the vote running
+= vote: vota si o no en la votacion en curso
+vote: no vote is running
+= vote: no hay ninguna votacion en curso
+vote: wait for the vote to %s to end
+= vote: espera a que termine la votacion para %s
+votekick: the host has turned votes off
+= votekick: el anfitrion apago las votaciones
+votekick: no such player
+= votekick: ese jugador no existe
+votekick: the host's players cannot be voted out
+= votekick: los jugadores del anfitrion no se pueden expulsar
+votekick: not against your own players
+= votekick: no contra tus propios jugadores
+votekick: not against your own machine
+= votekick: no contra tu propio equipo
+vote: the host does not know your address
+= vote: el anfitrion no conoce tu direccion
+vote: the next vote can start in %lu seconds
+= vote: la proxima votacion puede empezar en %lu segundos
+vote: play %ld minute%s on this server to start a vote (%ld played)
+= vote: juega %ld minuto%s en este servidor para empezar una votacion (llevas %ld)
+vote: play %ld seconds on this server to start a vote
+= vote: juega %ld segundos en este servidor para empezar una votacion
+vote: your last vote failed: wait %lu seconds
+= vote: tu ultima votacion fallo: espera %lu segundos
+votekick: a vote against that player failed lately: wait %lu seconds
+= votekick: hace poco fallo una votacion contra ese jugador: espera %lu segundos
+%s started a vote to %s (%d needed): F1 or D-pad left votes yes, F2 or right no
+= %s empezo una votacion para %s (faltan %d): F1 o la cruceta a la izquierda vota si, F2 o a la derecha no
+The vote ended with the game
+= La votacion termino con la partida
+The vote to end the game ended with it
+= La votacion para terminar la partida termino con ella
+votekick: only in a network game
+= votekick: solo en una partida en red
+votekick: give a player's name (Tab completes it)
+= votekick: escribe el nombre de un jugador (Tab lo completa)
+votekick: %d players' names begin with \"%s\": give more of it
+= votekick: %d jugadores tienen nombres que empiezan por \"%s\": escribe mas
+votekick: no player's name begins with \"%s\"
+= votekick: ningun jugador tiene un nombre que empiece por \"%s\"
+%s: not a player of the host's own machine
+= %s: no es un jugador del equipo del anfitrion
+vote: only in a network game
+= vote: solo en una partida en red
+Vote: kick %s
+= Votacion: expulsar a %s
+Vote: end the game
+= Votacion: terminar la partida
+D-pad Left   Yes: %d
+= Cruceta izq.   Si: %d
+!yes   Yes: %d
+= !yes   Si: %d
+F1   Yes: %d
+= F1   Si: %d
+D-pad Right  No: %d
+= Cruceta der.  No: %d
+%d needed, %d s (you voted %s)
+= Faltan %d, %d s (votaste %s)
+%d needed, %d s (too new to vote)
+= Faltan %d, %d s (muy nuevo para votar)
+%d needed, %d s left
+= Faltan %d, quedan %d s
+
+## port/linux/game/royale.c
+Squad kills
+= Bajas de la escuadra
+%s & %s WIN
+= GANAN %s Y %s
+%s WINS
+= GANA %s
+Your Royale map data differs from the host's: update the game.
+= Tus datos del mapa de Royale no son los del anfitrion: actualiza el juego.
+ROYALE  -  SQUADS DRAWN IN %ld
+= ROYALE  -  ESCUADRAS EN %ld
+DROP  -  %d SQUADS
+= SALTO  -  %d ESCUADRAS
+RECLAIMED  -  REDEPLOYING
+= RECLAMADO  -  VOLVIENDO AL COMBATE
+
+## port/linux/game/royale_cinema.c
+THE SILENT CARTOGRAPHER
+= EL CARTOGRAFO SILENCIOSO
+YOUR SQUAD PLACED #%d OF %d
+= TU ESCUADRA QUEDO #%d DE %d
+%s WIN
+= GANA %s
+NO SQUAD LEFT
+= NO QUEDA NINGUNA ESCUADRA
+%s OF %d
+= %s DE %d
+PLAYER
+= JUGADOR
+KILLS
+= BAJAS
+SQUAD KILLS
+= BAJAS DE LA ESCUADRA
+YOUR SQUAD  -  %d SQUADS DROP
+= TU ESCUADRA  -  SALTAN %d ESCUADRAS
+LAST SQUAD STANDING
+= ULTIMA ESCUADRA EN PIE
+WINNERS
+= GANADORES
+th
+= o
+st
+= o
+nd
+= o
+rd
+= o
+WON
+= GANO
+LOST
+= PERDIO
+ROYALE CARNAGE REPORT
+= INFORME DE COMBATE DE ROYALE
+ROYALE   \x00B7   %s   \x00B7   %ld:%02ld   \x00B7   %d SQUADS
+= ROYALE   \x00B7   %s   \x00B7   %ld:%02ld   \x00B7   %d ESCUADRAS
+VICTORY
+= VICTORIA
+RECLAIMER
+= RECLAMADOR
+
+## port/linux/game/royale_gulag.c
+RECLAIMER: WIN TO REDEPLOY   %ld
+= RECLAMADOR: GANA PARA VOLVER   %ld
+RECLAIMER: WAITING FOR AN OPPONENT
+= RECLAMADOR: ESPERANDO UN RIVAL
+NEXT
+= SIGUIENTE
+VS %s
+= CONTRA %s
+RECLAIMER: YOU FIGHT %s
+= RECLAMADOR: PELEAS CONTRA %s
+SOON
+= PRONTO
+WATCHING %s VS %s
+= MIRANDO %s CONTRA %s
+
+## port/linux/game/royale_hud.c
+PLAYERS
+= JUGADORES
+KILLS
+= BAJAS
+DOWNED  -  HOLD ON FOR A REVIVE
+= DERRIBADO  -  AGUANTA HASTA QUE TE REVIVAN
+%s IS DOWN  -  HOLD ACTION BESIDE THEM TO REVIVE
+= %s ESTA DERRIBADO  -  MANTEN ACCION A SU LADO PARA REVIVIRLO
+ELIMINATED
+= ELIMINADO
+ELIMINATED  -  YOUR SQUAD PLACED #%d
+= ELIMINADO  -  TU ESCUADRA QUEDO #%d
+SPECTATING  -  THE NEXT ROYALE STARTS AFTER THIS ONE
+= MIRANDO  -  EL SIGUIENTE ROYALE EMPIEZA DESPUES DE ESTE
+SQUADS
+= ESCUADRAS
+%s  DOWNED
+= %s  DERRIBADO
+BEING REVIVED
+= TE ESTAN REVIVIENDO
+REVIVING %s
+= REVIVIENDO A %s
+BEAM MOVES IN
+= EL RAYO SE MUEVE EN
+BEAM MOVING
+= EL RAYO SE MUEVE
+WARNING: YOU ARE BEING GLASSED
+= CUIDADO: TE ESTAN CRISTALIZANDO
+WARNING: GLASSING BEAM  -  MOVE
+= CUIDADO: RAYO CRISTALIZADOR  -  MUEVETE
+
+## port/linux/game/spartan_link.c
+Spartan link is off in Pro 2v2
+= El enlace Spartan esta apagado en Pro 2v2
+Spartan link: the host turned it off
+= Enlace Spartan: el anfitrion lo apago
+Spartan link: no teammates in free for all
+= Enlace Spartan: no hay companeros en todos contra todos
+Spartan link on: no teammates alive
+= Enlace Spartan encendido: no hay companeros vivos
+D-pad Down
+= Cruceta abajo
+: SPARTAN LINK
+= : ENLACE SPARTAN
+DOWN
+= DERRIBADO
+
+## port/linux/game/tag_pack.c
+Generating data from your maps...
+= Creando datos a partir de tus mapas...
+Some data could not be generated.
+= Algunos datos no se pudieron crear.
+Your data is ready.
+= Tus datos estan listos.
+Done once: nothing to do but wait.
+= Se hace una sola vez: solo hay que esperar.
+WAITING
+= EN ESPERA
+DONE
+= LISTO
+FAILED
+= FALLO
+
+## port/linux/game/matchmaking.c
+# (solo lo que se ve; los nombres de las listas, "Team Slayer"..., son claves)
+TEAM SLAYER
+= ASESINO POR EQUIPOS
+4 against 4. The team with the most kills wins.
+= 4 contra 4. Gana el equipo con mas bajas.
+SLAYER
+= ASESINO
+Every player for themselves, 8 at most.
+= Cada jugador por su cuenta, maximo 8.
+CAPTURE THE FLAG
+= CAPTURA LA BANDERA
+4 against 4: take their flag home.
+= 4 contra 4: llevate su bandera a tu base.
+Pistols and rifles, no shields, one shot to the head.
+= Pistolas y rifles, sin escudos, un tiro a la cabeza.
+BIG TEAM BATTLE
+= GRAN BATALLA POR EQUIPOS
+8 against 8 on the big maps, vehicles and all.
+= 8 contra 8 en los mapas grandes, con vehiculos y todo.
+PRO 2V2 CLASSIC
+= PRO 2V2 CLASICO
+2 against 2, pro settings, 120 ticks, Instant Aim on.
+= 2 contra 2, ajustes pro, 120 ticks, Punteria instantanea encendida.
+2 against 2, pro settings, 120 ticks, Instant Aim off.
+= 2 contra 2, ajustes pro, 120 ticks, Punteria instantanea apagada.
+your party's leader
+= el lider de tu grupo
+PRO 2V2 CRISPY
+= PRO 2V2 PRECISO
+
+## port/linux/game/network_host_controls.c
+FILL TO %ld
+= LLENAR HASTA %ld
+NONE
+= NINGUNO
+The playlist fills the game with bots. %ld play now.
+= La lista de juego llena la partida con bots. Ahora juegan %ld.
+Bots fill the game to %ld players, and leave as players join: %ld play now.
+= Los bots llenan la partida hasta %ld jugadores, y se van cuando entran jugadores: ahora juegan %ld.
+%ld bots play beside the players, who keep their places: %ld play now.
+= %ld bots juegan junto a los jugadores, que conservan su puesto: ahora juegan %ld.
+No bots. ADD puts bots beside the players; FILL TO fills the empty places with bots, who leave as players join.
+= Sin bots. AGREGAR pone bots junto a los jugadores; LLENAR HASTA llena los puestos vacios con bots, que se van cuando entran jugadores.
+How well every bot plays: how soon it reacts, how well it aims. At once.
+= Que tan bien juega cada bot: que tan rapido reacciona y que tan bien apunta. Al instante.
+In a team game, bots on both teams, or all against you.
+= En una partida por equipos, bots en los dos equipos, o todos contra ti.
+In a team game, bots on both teams, or all against you: the bots that join from now. BALANCE TEAMS moves those playing.
+= En una partida por equipos, bots en los dos equipos, o todos contra ti: los bots que entren desde ahora. EQUILIBRAR EQUIPOS mueve a los que juegan.
+Evens the teams' numbers, moving as few players as it can.
+= Iguala la cantidad de jugadores de los equipos, moviendo a los menos posibles.
+Evens the teams' numbers, and their scores. Those who move die and respawn.
+= Iguala la cantidad de jugadores de los equipos, y sus puntos. Los que se mueven mueren y reaparecen.
+TEAM TACTICS
+= TACTICAS DE EQUIPO
+In a team game, a team's bots play together: they spread out, cover each other and fall back together. At once.
+= En una partida por equipos, los bots de un equipo juegan juntos: se reparten, se cubren y se retiran juntos. Al instante.
+Brought to %s
+= Llevado con %s
+%s joined you
+= %s llego contigo
+ADD %ld
+= AGREGAR %ld
+EASY
+= FACIL
+NORMAL
+= NORMAL
+HEROIC
+= HEROICO
+LEGENDARY
+= LEGENDARIO
+BOTS
+= BOTS
+SKILL
+= HABILIDAD
+TEAMS
+= EQUIPOS
+AGAINST YOU
+= CONTRA TI
+EVEN
+= PAREJOS
+BALANCE TEAMS
+= EQUILIBRAR EQUIPOS
+ON
+= SI
+OFF
+= NO
+
+## port/linux/game/network_host_rules.c
+NONE
+= NINGUNO
+ALL THE MAP'S
+= TODOS LOS DEL MAPA
+NO SNIPING
+= SIN FRANCOTIRADOR
+NO GRENADES
+= SIN GRANADAS
+VEHICLES
+= VEHICULOS
+RED VEHICLES
+= VEHICULOS ROJOS
+BLUE VEHICLES
+= VEHICULOS AZULES
+The vehicles on the map, where it places them.
+= Los vehiculos del mapa, donde el mapa los pone.
+Now: the vehicles nobody rides are swapped at the map's vehicle spawns; a ridden one once it is empty.
+= Ahora: los vehiculos que nadie usa se cambian en sus puntos de aparicion; uno ocupado, cuando quede vacio.
+STARTING WEAPONS
+= ARMAS INICIALES
+MAP'S
+= LAS DEL MAPA
+The map's starting weapons, or a primary and secondary you pick.
+= Las armas iniciales del mapa, o una principal y una secundaria que tu elijas.
+The map's starting weapons, or a primary and secondary you pick: from each player's next spawn.
+= Las armas iniciales del mapa, o una principal y una secundaria que tu elijas: desde la proxima aparicion de cada jugador.
+PRIMARY WEAPON
+= ARMA PRINCIPAL
+SECONDARY WEAPON
+= ARMA SECUNDARIA
+What every player starts with.
+= Con lo que empieza cada jugador.
+What every player starts with, from their next spawn. Those alive keep theirs.
+= Con lo que empieza cada jugador, desde su proxima aparicion. Los vivos conservan las suyas.
+WEAPON SET
+= JUEGO DE ARMAS
+The weapons the map's spawns and the players' starts are swapped for.
+= Las armas por las que se cambian las del mapa y las iniciales de los jugadores.
+The weapons the map's spawns and the players' starts are swapped for: those that spawn from now.
+= Las armas por las que se cambian las del mapa y las iniciales de los jugadores: las que aparezcan desde ahora.
+SHIELDS
+= ESCUDOS
+INVISIBLE PLAYERS
+= JUGADORES INVISIBLES
+ON NEXT GAME
+= SI EN LA PROXIMA
+OFF NEXT GAME
+= NO EN LA PROXIMA
+ON
+= SI
+OFF
+= NO
+Every player's, at once.
+= Los de cada jugador, al instante.
+From the next game: OpenCE players' games can't change it during one.
+= Desde la proxima partida: las partidas con jugadores de OpenCE no lo pueden cambiar durante una.
+From the next game: a Legacy game's machines can't change it during one.
+= Desde la proxima partida: los equipos de una partida clasica no lo pueden cambiar durante una.
+SAVE AS GAMETYPE...
+= GUARDAR COMO TIPO DE JUEGO...
+Type a name: these rules are saved as your gametype, for MAPS and the playlist. Enter saves.
+= Escribe un nombre: estas reglas se guardan como tu tipo de juego, para MAPAS y la lista de juego. Enter guarda.
+only the host of a game has its rules
+= solo el anfitrion de una partida tiene sus reglas
+it could not be saved: a gametype of that name, or too many
+= no se pudo guardar: ya hay un tipo de juego con ese nombre, o hay demasiados
+DEFAULT
+= DEL MAPA
+WARTHOGS
+= WARTHOGS
+GHOSTS
+= GHOSTS
+SCORPIONS
+= SCORPIONS
+ROCKET WARTHOGS
+= WARTHOGS CON COHETES
+BANSHEES
+= BANSHEES
+GUN TURRETS
+= TORRETAS
+CUSTOM
+= PERSONAL
+RANDOM
+= AL AZAR
+ASSAULT RIFLE
+= RIFLE DE ASALTO
+PISTOL
+= PISTOLA
+SHOTGUN
+= ESCOPETA
+SNIPER RIFLE
+= RIFLE DE FRANCOTIRADOR
+ROCKET LAUNCHER
+= LANZACOHETES
+PLASMA PISTOL
+= PISTOLA DE PLASMA
+PLASMA RIFLE
+= RIFLE DE PLASMA
+NEEDLER
+= AGUJAS
+NORMAL
+= NORMAL
+PISTOLS
+= PISTOLAS
+RIFLES
+= RIFLES
+PLASMA
+= PLASMA
+SNIPERS
+= FRANCOTIRADORES
+ROCKETS
+= COHETES
+SHOTGUNS
+= ESCOPETAS
+SHORT RANGE
+= CORTO ALCANCE
+HUMAN
+= HUMANAS
+COVENANT
+= COVENANT
+CLASSIC
+= CLASICO
+HEAVY
+= PESADAS
+MOTION TRACKER
+= RADAR
+INFINITE GRENADES
+= GRANADAS INFINITAS
+
+## port/linux/game/network_host_game.c
+# (lo que ven los jugadores; las respuestas a los comandos de la consola quedan)
+set in the lobby
+= puesto en la sala
+after this game (it is over)
+= despues de esta partida (ya termino)
+The host changed the game: %s
+= El anfitrion cambio la partida: %s
+now: this game ends
+= ahora: esta partida termina
+# (Easy, Normal, Heroic, Legendary quedan: host_game_difficulty_names tambien lee
+# lo que se escribe en la consola, "a30:heroic")
+now: this level ends
+= ahora: este nivel termina
+The host changed the level: %s
+= El anfitrion cambio el nivel: %s
+banned by the host
+= vetado por el anfitrion
+Next game: %s
+= Siguiente partida: %s
+
+## port/linux/game/vr_flip.c
+Grip low with both hands and lift to flip ¶
+= Agarra abajo con las dos manos y levanta para voltear ¶
+it
+= eso
+
+## port/linux/game/vr_headwall.c
+Step back: your head is in the wall
+= Retrocede: tu cabeza esta dentro de la pared
+
+## port/linux/game/controller_remap_game.c
+UNBOUND
+= SIN ASIGNAR
+
+## port/linux/game/input_display.c
+# (las teclas que se ven al transmitir, abreviadas)
+GRN
+= GRA
+MEL
+= GOL
+JMP
+= SAL
+CRH
+= AGA
+RLD
+= REC
+ACT
+= ACC
+SWP
+= CAM
+FLS
+= LUZ
+FIRE
+= DISPARO
+
+## port/linux/game/mcc_maps.c
+Halo 1 MCC\r\nCampaign map
+= Halo 1 MCC\r\nMapa de campana
+Halo 1 MCC\r\nMultiplayer map
+= Halo 1 MCC\r\nMapa multijugador
+
+## port/linux/game/touch_cinematic.c
+VOTED
+= VOTASTE
+SKIP
+= SALTAR
+
+## port/linux/game/touch_postgame.c
+CONTINUE
+= CONTINUAR
+LEAVE
+= SALIR
+
+## port/linux/game/custom_edition_maps.c
+A campaign level, played co-op
+= Un nivel de la campana, en cooperativo
+Halo Custom\r\nEdition map
+= Mapa de Halo\r\nCustom Edition
+
+## port/linux/game/subtitles.c
+# (quien habla en los subtitulos; lo que dicen viene de los datos del juego)
+CAPTAIN KEYES
+= CAPITAN KEYES
+SERGEANT JOHNSON
+= SARGENTO JOHNSON
+MASTER CHIEF
+= JEFE MAESTRO
+PILOT
+= PILOTO
+CRYO TECHNICIAN
+= TECNICO DE CRIOGENIA
+CRYO ASSISTANT
+= ASISTENTE DE CRIOGENIA
+CREWMAN
+= TRIPULANTE
+FLIGHT OFFICER
+= OFICIAL DE VUELO
+
+## port/linux/game/game_modes.c
+# (solo los nombres en mayusculas, que solo se muestran; los de game_modes_gametypes,
+# "Infection", "Gun Game"..., tambien son el nombre de la variante que va por la red)
+INFECTION
+= INFECCION
+HARDCORE INFECTION
+= INFECCION HARDCORE
+HC INFECTION
+= HC INFECCION
+GUN GAME
+= CARRERA DE ARMAS
+HARDCORE GUN GAME
+= CARRERA DE ARMAS HC
+HC GUN GAME
+= HC CARRERA ARMAS
+HARDCORE CTF
+= BANDERA HARDCORE
+HC CTF
+= HC BANDERA
+HARDCORE SLAYER
+= ASESINO HARDCORE
+HC SLAYER
+= HC ASESINO
+HARDCORE ODDBALL
+= BOLA HARDCORE
+HC ODDBALL
+= HC BOLA
+HARDCORE KING
+= REY HARDCORE
+HC KING
+= HC REY
+HARDCORE RACE
+= CARRERA HARDCORE
+HC RACE
+= HC CARRERA
+
+## port/linux/src/game_data_page.c
+ (every map again)
+=  (todos los mapas otra vez)
+AT NEXT START
+= AL PROXIMO INICIO
+%d MAP%s
+= %d MAPA%s
+NONE
+= NINGUNO
+CANCEL COPY
+= CANCELAR COPIA
+The maps will be copied again from your disc image the next time the game starts. Cancel Copy keeps them as they are.
+= Los mapas se copiaran otra vez de tu imagen del disco la proxima vez que abra el juego. Cancelar copia los deja como estan.
+The maps from your Xbox disc. The game is using them, so Copy Again runs the next time the game starts.
+= Los mapas de tu disco de Xbox. El juego los esta usando, asi que Copiar otra vez se hace la proxima vez que abra el juego.
+ Steam's Workshop maps are found too.
+=  Tambien se encuentran los mapas del Workshop de Steam.
+Copying %s: %s of %s. You can leave this page while it copies.
+= Copiando %s: %s de %s. Puedes salir de esta pagina mientras copia.
+the maps
+= los mapas
+Looking for Custom Edition's installer...
+= Buscando el instalador de Custom Edition...
+The copy stopped. %s
+= La copia se detuvo. %s
+%s %s of maps. They're in the map lists under Custom Multiplayer.
+= %s %s de mapas. Estan en las listas de mapas, en Multijugador personalizado.
+Copied again:
+= Copiados otra vez:
+Added
+= Agregados
+You already have every map in the installer. Nothing was copied.
+= Ya tienes todos los mapas del instalador. No se copio nada.
+Multiplayer maps from Custom Edition's installer. Copy Again copies them all again, which repairs a damaged map.
+= Mapas multijugador del instalador de Custom Edition. Copiar otra vez los copia todos de nuevo, y eso repara un mapa danado.
+Multiplayer maps from Custom Edition's installer. They're optional. Add copies them.
+= Mapas multijugador del instalador de Custom Edition. Son opcionales. Agregar los copia.
+Custom Edition's installer (halocesetup_en_1.00.exe) wasn't found. Put it in GOAT H1's folder in the Files app, then choose Look Again.
+= No se encontro el instalador de Custom Edition (halocesetup_en_1.00.exe). Ponlo en la carpeta de GOAT H1 en la app Archivos y elige Buscar otra vez.
+Custom Edition's installer (halocesetup_en_1.00.exe) wasn't found. Put it in Downloads or on the Desktop, then choose Look Again.
+= No se encontro el instalador de Custom Edition (halocesetup_en_1.00.exe). Ponlo en Descargas o en el Escritorio y elige Buscar otra vez.
+From %s
+= De %s
+%d OF %d ADDED
+= %d DE %d AGREGADOS
+Xbox maps
+= Mapas de Xbox
+Custom Edition maps
+= Mapas de Custom Edition
+Folder: %s
+= Carpeta: %s
+Open the Files app: it's %s.
+= Abre la app Archivos: es %s.
+Opened %s on the desktop.
+= Se abrio %s en el escritorio.
+Could not open %s: open it yourself.
+= No se pudo abrir %s: abrelo tu.
+
+## port/linux/game/map_share.c
+The host doesn't share maps. Ask the host for the map.
+= El anfitrion no comparte mapas. Pidele el mapa al anfitrion.
+The host can't share this map. Ask the host for it.
+= El anfitrion no puede compartir este mapa. Pideselo.
+The host sent a different map. Try joining again.
+= El anfitrion envio otro mapa. Intenta entrar otra vez.
+There isn't enough memory to download the map. Close other apps, then try again.
+= No hay memoria suficiente para descargar el mapa. Cierra otras apps e intentalo otra vez.
+The map couldn't be saved. Free some storage space, then try again.
+= No se pudo guardar el mapa. Libera espacio de almacenamiento e intentalo otra vez.
+The map couldn't be saved: custom_maps has another file of its name. Move that file, then try again.
+= No se pudo guardar el mapa: custom_maps tiene otro archivo con su nombre. Mueve ese archivo e intentalo otra vez.
+The map was downloaded, but it can't be played here.
+= El mapa se descargo, pero no se puede jugar aqui.
+The host didn't send the map. Try joining again.
+= El anfitrion no envio el mapa. Intenta entrar otra vez.
+The download stalled for a minute. Try joining again.
+= La descarga se quedo quieta un minuto. Intenta entrar otra vez.
+Asking the host for the map %.*s...
+= Pidiendole al anfitrion el mapa %.*s...
+Downloading the map %.*s: %ld%% of %lu MB from %d player%s, %lu KB/s
+= Descargando el mapa %.*s: %ld%% de %lu MB de %d jugador%s, %lu KB/s
+
+## port/linux/game/mcc_share_session.c
+The host does not send MCC maps. Get the package for %s from its maker, or ask the host to turn sharing on.
+= El anfitrion no envia mapas de MCC. Consigue el paquete de %s con su creador, o pidele al anfitrion que active compartir.
+The host has no maker credit for %s, so it does not send it. Get the package from its maker.
+= El anfitrion no tiene el credito del creador de %s, asi que no lo envia. Consigue el paquete con su creador.
+The host is sending maps to other players. Try joining again in a moment.
+= El anfitrion esta enviando mapas a otros jugadores. Intenta entrar otra vez en un momento.
+The host could not read the files of %s. Get the package from its maker.
+= El anfitrion no pudo leer los archivos de %s. Consigue el paquete con su creador.
+The host's files for %s changed during the download. Join again.
+= Los archivos de %s del anfitrion cambiaron durante la descarga. Entra otra vez.
+The host cannot send %s: it is not a package the host can share. Get the package from its maker.
+= El anfitrion no puede enviar %s: no es un paquete que pueda compartir. Consigue el paquete con su creador.
+A previously downloaded resource could not be read or changed size. Nothing was installed.
+= Un recurso descargado antes no se pudo leer o cambio de tamano. No se instalo nada.
+A previously downloaded resource could not be read. Nothing was installed.
+= Un recurso descargado antes no se pudo leer. No se instalo nada.
+A previously downloaded resource changed: its SHA-256 does not match. Nothing was installed.
+= Un recurso descargado antes cambio: su SHA-256 no coincide. No se instalo nada.
+A previously downloaded resource could not be copied. Nothing was installed.
+= Un recurso descargado antes no se pudo copiar. No se instalo nada.
+The map download offer expired. Join again to request it.
+= La oferta de descarga del mapa vencio. Entra otra vez para pedirlo.
+The host's package cannot be installed into its download folder.
+= El paquete del anfitrion no se puede instalar en su carpeta de descargas.
+There is not enough free disk space for the host's map. Free some space and join again.
+= No hay espacio libre suficiente para el mapa del anfitrion. Libera espacio y entra otra vez.
+A package folder named %s already exists here but does not match the host's. Rename or remove it, or install the host's version, then join again.
+= Ya hay aqui una carpeta de paquete llamada %s, pero no es igual a la del anfitrion. Cambiale el nombre o quitala, o instala la version del anfitrion, y entra otra vez.
+Browser storage stopped responding. Close this page and reopen it to recover the download. Existing packages were kept.
+= El almacenamiento del navegador dejo de responder. Cierra esta pagina y vuelve a abrirla para recuperar la descarga. Los paquetes que ya tenias se conservaron.
+The host's list of files was not acceptable.
+= La lista de archivos del anfitrion no se pudo aceptar.
+The host sent data this machine did not ask for. The download was stopped.
+= El anfitrion envio datos que este equipo no pidio. La descarga se detuvo.
+A file from the host did not match its SHA-256. Nothing was installed.
+= Un archivo del anfitrion no coincidio con su SHA-256. No se instalo nada.
+The files from the host could not be written. Nothing was installed.
+= Los archivos del anfitrion no se pudieron escribir. No se instalo nada.
+The host sent a malformed map chunk. The download was stopped.
+= El anfitrion envio un pedazo de mapa danado. La descarga se detuvo.
+The host did not answer the request for the map.
+= El anfitrion no respondio cuando se le pidio el mapa.
+The download stopped: the host sent nothing for a minute.
+= La descarga se detuvo: el anfitrion no envio nada en un minuto.
+The downloaded map could not be verified in time. Nothing was installed.
+= El mapa descargado no se pudo verificar a tiempo. No se instalo nada.
+%s Nothing was installed.
+= %s No se instalo nada.
+The files from the host are not the host's map: their SHA-256 identity differs.
+= Los archivos del anfitrion no son su mapa: su identidad SHA-256 es otra.
+The download metadata could not be saved. Nothing was installed.
+= Los datos de la descarga no se pudieron guardar. No se instalo nada.
+A package of that name appeared during the download. Nothing was installed.
+= Durante la descarga aparecio un paquete con ese nombre. No se instalo nada.
+The package could not be installed. Nothing was installed.
+= El paquete no se pudo instalar. No se instalo nada.
+The map was installed, but its verified identity could not be bound to this game. Join again to retry.
+= El mapa se instalo, pero su identidad verificada no se pudo asociar a esta partida. Entra otra vez para reintentar.

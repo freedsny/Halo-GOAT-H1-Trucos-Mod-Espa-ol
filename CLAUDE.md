@@ -10,6 +10,8 @@
   - pone las palabras de `guide.mode`;
   - pasa al español todos los menús con `trucos/es/menus.json` (inglés → español): en `ce/*.xml` y `model/**` los atributos que se ven (`text`, `help`, `title`, `label`, las listas `strings`/`items`/`shown` y `crumb`) y los elementos `<help>`, `<note>` y `<about>`; en `screens/*.xml`, `label`, `text`, `title`, `detail`, `subtitle` y `hint`, fuera de los comentarios. Los `values=` no se traducen.
   - Si un texto visible no está en el json, o una traducción trae tildes, se detiene (`falla`).
+  - dibuja en español los dibujos con letras (`trucos/titulos_es.py`: palabras del menú principal y de campaña, títulos de pantalla de `port/assets/menus/ce` y de `port/assets/titles`, e INFORME DE COMBATE). Esos sí llevan tildes y eñes (la fuente de los títulos las tiene). Si aparece un dibujo con letras que no está en sus tablas, o falta uno, se detiene.
+  - pasa al español los textos del código (C) y de la app de Android (Java, `strings.xml`) con `trucos/es/codigo.txt` (`trucos/codigo_es.py`, el de Evolved con sus controles: esqueleto del código igual, mismos `%`, ningún texto que se compare o sea clave). En C sin tildes; en Java y XML con tildes. Si un texto de la tabla ya no está, se detiene.
 - `menu_functions.c` (en el parche) quita de la descripción la frase "En linea: lo elige el anfitrion." y la pone abajo del recuadro: las descripciones y el parche tienen que decirla igual (`regenerar_menus.py` lo revisa).
 - `.github/workflows/compilar.yml` compila el APK:
   - En `main` sale la versión oficial (Release "Latest", `Halo C.E GOAT con trucos - GOAT H1 build-N (#n)`, paquete `com.openh1.openh1.trucos`, app "Halo C.E GOAT").
@@ -29,8 +31,9 @@
 ## El español, por partes
 
 1. Menús, descripciones y pantallas: hecho (`trucos/es/menus.json`).
-2. Los títulos dibujados (PNG de 512×64) y los botones del menú principal (imágenes), con la fuente del juego.
-3. Controles táctiles (Java: `TouchControls.java`, puede llevar tildes), avisos de la app (`strings.xml`), el importador de MCC y los textos del código C que se ven (por ejemplo `mcc_pause.c`, los paneles de `menu_functions.c`), con controles como `codigo_es.py` de Evolved.
+2. Los dibujos con letras: hecho (`trucos/titulos_es.py`).
+3. Código: hecho lo que se ve en un teléfono (`trucos/es/codigo.txt`): toda la app de Android (controles táctiles, lanzador, copias, importador de MCC, actualizador), `menu_functions.c` (ajustes, sala, buscador de servidores, conexión, teclas, mods...), pausa de MCC, teclado, chat, grupo, votaciones, controles y reglas del anfitrión, Royale, espectador, enlace Spartan, datos del juego, mapas compartidos, subtítulos (quién habla).
+   - Quedan en inglés a propósito: los nombres que también son claves (`server_gametypes.c`, `game_modes_gametypes`, los de las listas de `matchmaking.c`, `host_game_difficulty_names`, que lee la consola), los nombres de mapas, las respuestas a comandos de consola y servidor dedicado, los registros (`platform_log`, `error`), las descripciones de `port_config.c` (config.toml) y lo que solo existe fuera de Android (`first_start.c`, VR: `basic_training.c`, `vr_*.c`, `benchmark.c`).
 
 ## Reglas
 

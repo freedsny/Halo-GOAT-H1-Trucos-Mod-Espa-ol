@@ -210,4 +210,15 @@ if faltan_dibujos:
     falla(f"{len(faltan_dibujos)} dibujos con letras sin espanol (trucos/titulos_es.py): " + "; ".join(faltan_dibujos[:10]))
 print("dibujos en espanol:", dibujados)
 
+# 8) los textos que el codigo escribe en pantalla (C) y los de la app de Android
+# (Java, strings.xml), con trucos/es/codigo.txt (trucos/codigo_es.py: los mismos
+# controles que en Halo C.E Evolved; si una traduccion no los pasa, se detiene ahi).
+# Si GOAT H1 cambio o quito un texto de la tabla, se detiene y lo dice
+import codigo_es  # noqa: E402
+
+hechos_codigo, faltan_codigo = codigo_es.aplicar()
+if faltan_codigo:
+    falla(f"{len(faltan_codigo)} textos del codigo ya no estan como en trucos/es/codigo.txt: " + "; ".join(faltan_codigo[:10]))
+print("textos del codigo en espanol:", hechos_codigo)
+
 print("TRUCOS en GOAT H1:", len(paginas), "paginas,", len(nuevos), "archivos de menu nuevos,", len(pngs), "titulos")

@@ -39,10 +39,12 @@ Se está pasando **todo** lo que está en inglés al español, por partes. Los t
 | Parte | Qué traduce | Estado |
 |---|---|---|
 | **1. Menús y ajustes** | Los 2.862 textos de los menús de GOAT H1: campaña, multijugador, sala, amigos, video, audio, controles, red, los mensajes de la partida, las descripciones de cada opción (el recuadro de la derecha), la pausa, los perfiles y las demás pantallas. ON/OFF sale como SI/NO | **Hecho** |
-| **2. Títulos y menú principal** | Los títulos dibujados de arriba de cada pantalla y los botones del menú principal, que son imágenes | Falta |
-| **3. Controles táctiles y la app** | Los botones y ventanas de los controles táctiles (Options, Edit buttons layout, Save...), los avisos de la app y los textos que quedan en el código | Falta |
+| **2. Títulos y menú principal** | Los 135 dibujos con letras: las palabras del menú principal (CAMPAÑA, MULTIJUGADOR, AJUSTES, SALIR...), las de la campaña, los títulos de cada pantalla e INFORME DE COMBATE | **Hecho** |
+| **3. Controles táctiles, la app y el código** | Los botones y ventanas de los controles táctiles, el lanzador, las copias de seguridad, el importador de MCC y más de 750 textos que el juego escribe en pantalla: buscador de servidores, conexión, sala, chat, votaciones, controles del anfitrión, Royale, teclas, mods... | **Hecho** |
 
 Si una versión nueva de GOAT H1 agrega un texto que no está traducido, la compilación se detiene y dice cuál es, para que nada quede en inglés sin que se note.
+
+Quedan en inglés, a propósito, los nombres que el juego también usa por dentro (algunos modos de juego y listas de partidas), los nombres de los mapas y los mensajes de la consola y del servidor dedicado.
 
 ## Cómo conseguir el APK
 
@@ -72,6 +74,8 @@ No es un fork de GOAT H1: solo guarda los cambios, y GitHub Actions los aplica a
 | `trucos/trucos.patch` | Los cambios al código de GOAT H1: trucos, flecha guía, HUD, la pestaña TRUCOS, el recuadro de ayuda en español y los controles táctiles |
 | `trucos/regenerar_menus.py` | Genera los menús de GOAT H1 con la pestaña TRUCOS, registra sus títulos y pasa todos los menús al español, con sus controles |
 | `trucos/es/menus.json` | Las traducciones de los menús: cada texto en inglés y su texto en español |
+| `trucos/titulos_es.py` | Dibuja en español los títulos y las palabras del menú principal |
+| `trucos/es/codigo.txt`, `trucos/codigo_es.py` | Los textos del código del juego y de la app de Android, en español, con sus controles |
 | `trucos/header_*.png` | Los títulos TRUCOS, HUD, AJUSTES y GUIA |
 | `herramientas/rehacer_parche.py` | Rehace `trucos.patch` cuando hay que ajustarlo a una versión nueva de GOAT H1 |
 | `LICENSE` | La licencia GNU AGPL v3, la misma de GOAT H1 |
