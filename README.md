@@ -23,12 +23,12 @@ GOAT H1 es otro port de Halo CE para Android, con sus propios controles táctile
   | **AJUSTES** | **Modo fresco**, idioma del juego, desbloquear niveles, animaciones mejoradas, bots, aviso PRACTICE |
 
 - **La flecha guía** con el modo **AUTO**: va al objetivo de la misión, a los enemigos que faltan (con **QUEDAN N**) o, si tu arma se queda sin balas, a un arma cercana (flecha verde). Avisa **SUBE** o **BAJA** cuando el objetivo está en otro piso, y muestra el **OBJETIVO** de la misión en un recuadro a la izquierda un rato y luego cada tanto.
-- **MODO FRESCO** (TRUCOS > AJUSTES), prendido de fábrica, para que el teléfono no se caliente:
+- **MODO FRESCO** (TRUCOS > AJUSTES), prendido de fábrica, para que el teléfono no se caliente. Al prenderlo cambia de verdad tus ajustes de VIDEO, y en el menú se ve lo que puso:
   - la pantalla a 60 Hz y el juego a sus 30 cuadros originales, con V-Sync y el ahorro de batería de GOAT H1;
   - la resolución de dibujo al 60% como máximo;
   - los gráficos clásicos: sin suavizado, texturas nítidas, luz por píxel, luces mejoradas, oclusión ambiental, trazado de rayos ni sombras de contacto.
 
-  En OFF vuelven tus ajustes de VIDEO, que no se borran (la resolución, al volver a abrir el juego).
+  Guarda lo que tenías antes. En OFF te lo devuelve, y la pantalla vuelve a su frecuencia más alta en unos segundos (la resolución, al volver a abrir el juego). Si mientras está prendido cambias algo en VIDEO, ese cambio se respeta.
 - **El editor del HUD con el dedo** dentro de los controles táctiles de GOAT H1, y el botón **Ir** del teletransporte.
 
 Cómo funciona cada truco y cada opción está explicado en el [README principal](https://github.com/freedsny/Halo-CE-Android-Trucos-Mods-OpenCE#readme).
